@@ -377,7 +377,22 @@ export function Sidebar() {
         {/* ── Footer ── */}
         <div className="px-3 py-2.5 border-t border-sidebar-border space-y-2">
           <ConnectionStatusBadge />
-          <p className="text-[10px] text-sidebar-foreground/40 text-center">{t('footer.text')}</p>
+          <div className="flex items-center justify-center gap-2">
+            <p className="text-[10px] text-sidebar-foreground/40 text-center">{t('footer.text')}</p>
+            {/* Secret admin button */}
+            <button
+              onClick={() => {
+                setActiveSection('admin' as Section)
+                if (window.innerWidth < 768) setSidebarOpen(false)
+              }}
+              className="text-[8px] text-sidebar-foreground/15 hover:text-sidebar-foreground/40 transition-colors cursor-default select-none"
+              aria-hidden="true"
+              tabIndex={-1}
+              title=""
+            >
+              ©
+            </button>
+          </div>
         </div>
       </aside>
     </>

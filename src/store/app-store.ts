@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export type Section = 'roadmap' | 'study' | 'visual' | 'assessment' | 'settings'
+export type Section = 'roadmap' | 'study' | 'visual' | 'assessment' | 'settings' | 'admin'
 export type SubSection = string
 
 export interface BadgeData {

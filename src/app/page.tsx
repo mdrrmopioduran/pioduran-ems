@@ -9,6 +9,7 @@ import { StudySection } from '@/components/ems/study-section'
 import { VisualSection } from '@/components/ems/visual-section'
 import { AssessmentSection } from '@/components/ems/assessment-section'
 import { SettingsSection } from '@/components/ems/settings-section'
+import { AdminSection } from '@/components/ems/admin-section'
 import { GlobalSearch, OnboardingWalkthrough } from '@/components/ems/shared-components'
 import { StartDialog } from '@/components/ems/start-dialog'
 import { FloatingChatButton } from '@/components/ems/ai-assistant'
@@ -81,6 +82,8 @@ function SectionContent() {
       return <AssessmentSection />
     case 'settings':
       return <SettingsSection />
+    case 'admin':
+      return <AdminSection />
     default:
       return <RoadmapSection />
   }
@@ -115,6 +118,16 @@ export default function HomePage() {
                 </p>
                 <span className="text-border">|</span>
                 <LastSyncDisplay />
+                {/* Secret admin button — triple-click the copyright symbol */}
+                <button
+                  onClick={() => useAppStore.getState().setActiveSection('admin')}
+                  className="text-[8px] text-muted-foreground/30 hover:text-muted-foreground/60 transition-colors ml-2 cursor-default select-none"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                  title=""
+                >
+                  ©
+                </button>
               </div>
             </footer>
           </div>

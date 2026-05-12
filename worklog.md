@@ -801,3 +801,33 @@ Stage Summary:
 - Manual card clicking within the roadmap still works normally (local toggle)
 - Last viewed topic tracking now handled via useEffect on expandedId change
 - Lint passes, dev server compiles cleanly
+---
+Task ID: admin-dashboard
+Agent: Main Agent
+Task: Create admin dashboard with CRUD operations for all data modules, secret button in footer
+
+Work Log:
+- Explored all 10 data model structures across src/data/ files
+- Created Prisma schema with 10 new models: RoadmapTopic, Question, Acronym, Definition, Drug, CompetencyModule, Scenario, EmergencyScenario, AssessmentScene, RoleplayScenario
+- Ran db:push to sync schema with SQLite database
+- Created unified CRUD API route at src/app/api/admin/[model]/route.ts supporting GET (list+search+pagination), POST (create), PUT (update), DELETE for all 10 models
+- Created seed API route at src/app/api/admin/seed/route.ts supporting POST (seed), GET (counts), DELETE (clear all)
+- Created admin dashboard component at src/components/ems/admin-section.tsx (1300+ lines) with:
+  - Tab navigation for all 10 data modules with icons
+  - Data table with search, pagination, and action buttons per row
+  - Add/Edit dialog with dynamic form fields (text, textarea, number, boolean, select, json-array, json-object, color)
+  - Delete confirmation dialog
+  - Seed database button with loading state
+  - Back to App button
+- Added MODEL_SLUGS mapping to fix URL param mismatch between admin UI and API routes
+- Added 'admin' to Section type in Zustand store
+- Integrated AdminSection into page.tsx routing
+- Added secret © button in both page footer and sidebar footer (nearly invisible, click to open admin)
+- Seeded database with all existing static data: 8 roadmap, 260 questions, 89 acronyms, 42 definitions, 14 drugs, 15 competencies, 8 scenarios, 8 emergency scenarios, 9 assessment scenes, 6 roleplay scenarios
+- Verified all CRUD operations work via curl tests
+
+Stage Summary:
+- Admin dashboard fully functional with CRUD for all 10 data modules
+- Secret button added to footer (both main page and sidebar)
+- Database seeded with all static data
+- No login required - click the tiny © symbol to access admin
