@@ -12,6 +12,8 @@ export interface Question {
     | "Trauma"
     | "Medical Emergencies"
     | "AMATS"
+    | "Ambulance Management"
+    | "Radio Communication"
     | "Legal/Ethical"
     | "Drugs"
     | "TESDA Standards";
@@ -1199,7 +1201,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Radio communication must use clear, concise language to ensure accurate transmission of critical information without misunderstanding.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 92,
@@ -1212,7 +1214,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "A PCR must comprehensively document patient assessment findings, interventions, patient response, and all relevant communications to serve as a legal and medical record.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 93,
@@ -1225,7 +1227,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 0,
     explanation: "SBAR is a structured communication framework that stands for Situation, Background, Assessment, and Recommendation, used to ensure clear and concise handoffs.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 94,
@@ -1238,7 +1240,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Standardized codes ensure consistent, clear communication among healthcare providers and help prevent misunderstandings in emergency situations.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 95,
@@ -1251,7 +1253,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "A calm, reassuring tone with simple language helps reduce patient anxiety and facilitates better understanding and cooperation during treatment.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 96,
@@ -1264,7 +1266,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The primary purpose of the PCR is to provide a comprehensive legal and medical record of the patient encounter, including assessment findings, interventions, patient response, and communications. It serves as a critical document for continuity of care, legal protection, and quality improvement.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 97,
@@ -1277,7 +1279,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "A verbal handoff communicates essential patient information, interventions, and current status to ensure continuity of care.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 98,
@@ -1290,7 +1292,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Closed-loop communication involves the sender providing information, the receiver acknowledging receipt, and the receiver confirming understanding.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 99,
@@ -1316,7 +1318,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "'Copy' is used to confirm that the message was received and understood, ensuring clear communication in radio transmissions.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 101,
@@ -1329,7 +1331,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "If interrupted, the provider should stop, identify the interruption, and then resume transmission to ensure complete message delivery.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 102,
@@ -1342,7 +1344,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "10-codes are standardized numeric codes used for brief radio communications to save time and ensure clarity in transmissions.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 103,
@@ -1355,7 +1357,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Plain language is preferred because 10-codes can vary between agencies and may lead to misinterpretation, risking patient safety.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 104,
@@ -1368,7 +1370,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Documenting all radio communications creates a legal record that can be referenced for treatment decisions and quality improvement purposes.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 105,
@@ -1381,7 +1383,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Mental status should be reported using a standardized scale like AVPU to provide objective information about the patient's neurological status.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 106,
@@ -1407,7 +1409,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Pediatric communication requires age-appropriate language and explanations to ensure understanding and reduce anxiety in young patients.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 108,
@@ -1420,7 +1422,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "A patch call connects the EMS provider directly with a medical control physician for consultation and orders during patient care.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 109,
@@ -1433,7 +1435,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Off-line (indirect) medical direction refers to standing orders and protocols that guide treatment when a physician is not directly available for real-time consultation.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 110,
@@ -1446,7 +1448,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Providers should respectfully clarify the order with the physician while maintaining professional communication to ensure proper patient care.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 111,
@@ -2174,7 +2176,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 2,
     explanation: "Semi-Fowler's position (head elevated 30-45 degrees) is most appropriate for transporting patients with respiratory distress as it facilitates breathing by reducing pressure on the diaphragm and improving lung expansion.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 167,
@@ -2187,7 +2189,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "A long spine board provides full spinal immobilization during transport, maintaining proper alignment and preventing further injury to the spinal cord.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 168,
@@ -2200,7 +2202,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The Trendelenburg position (feet elevated above the head) increases venous return to the heart by utilizing gravity, which can be beneficial in certain shock situations.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 169,
@@ -2213,7 +2215,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The shock position involves placing the patient supine with legs elevated 8-12 inches above the heart level to improve venous return and cardiac output.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 170,
@@ -2226,7 +2228,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The recovery position (lateral recumbent) maintains an open airway and prevents aspiration by allowing fluids to drain from the mouth.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 171,
@@ -2239,7 +2241,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Pregnant patients in the third trimester should be placed in a left lateral position during transport to prevent compression of the inferior vena cava by the uterus.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 172,
@@ -2252,7 +2254,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Stretcher straps secure the patient to the stretcher during transport to prevent falls and injuries while allowing for necessary movement.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 173,
@@ -2265,7 +2267,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "At least two rescuers are required — one at the head and one at the foot of the stretcher — to ensure safe and proper loading of the patient.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 174,
@@ -2278,7 +2280,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Patients with chest pain should be placed in Semi-Fowler's or Fowler's position to reduce cardiac workload and improve breathing.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 175,
@@ -2291,7 +2293,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "A suspected neck injury requires cervical immobilization with a collar and placement on a backboard to prevent further spinal damage.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 176,
@@ -2304,7 +2306,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Continuous monitoring during transport allows for early detection of changes in the patient's condition and prompt intervention if needed.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 177,
@@ -2317,7 +2319,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "A transport checklist ensures all necessary equipment, medications, and documentation are properly prepared before and during patient transport.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 178,
@@ -2330,7 +2332,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 0,
     explanation: "When descending stairs, the stretcher should be moved feet first with the head elevated to maintain proper patient positioning and prevent falls.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 179,
@@ -2343,7 +2345,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Standard EMS stretchers typically have a weight capacity of approximately 225-300 kg to accommodate most patients safely.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 180,
@@ -2356,7 +2358,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "A bariatric stretcher is specifically designed to safely transport patients with extreme obesity, having higher weight capacity and wider dimensions.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 181,
@@ -2369,7 +2371,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Before transferring, communicate with the receiving facility to ensure proper care can be provided immediately upon arrival.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 182,
@@ -2382,7 +2384,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The PCR documents the complete record of patient assessment, treatment, and condition changes during transport, ensuring continuity of care.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 183,
@@ -2395,7 +2397,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 0,
     explanation: "A stair chair is specifically designed to safely transport patients up and down stairs while providing proper immobilization.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 184,
@@ -2408,7 +2410,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Non-emergency transport is for patients whose condition is stable and does not require immediate life-saving interventions.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 185,
@@ -2421,7 +2423,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "After transport, the ambulance must be cleaned and restocked to ensure it's ready for the next emergency call.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 186,
@@ -2434,7 +2436,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The paramount rule in emergency driving is to balance speed with safety to protect both the crew and the public.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 187,
@@ -2447,7 +2449,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Lights and siren are used to request the right-of-way from other drivers while maintaining safe operation.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 188,
@@ -2460,7 +2462,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "At a red light or stop sign, the ambulance must come to a complete stop before proceeding, even with emergency lights on.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 189,
@@ -2473,7 +2475,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Due regard means operating the emergency vehicle with reasonable care for the safety of others on the road.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 190,
@@ -2486,7 +2488,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "If a vehicle does not yield, the ambulance driver should slow down or stop if necessary to avoid a collision.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 191,
@@ -2499,7 +2501,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "A following distance of 3-4 seconds provides adequate time to react and stop safely, even with the ambulance's weight.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 192,
@@ -2512,7 +2514,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Wet roads reduce tire traction, increasing braking distance and requiring the driver to slow down well in advance.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 193,
@@ -2525,7 +2527,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Before backing up, the driver should use a spotter and check all mirrors to ensure the path is clear.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 194,
@@ -2538,7 +2540,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "A daily vehicle inspection identifies potential mechanical issues before they become problems during an emergency.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 195,
@@ -2551,7 +2553,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Emergency lights without siren are used when parked at a scene for extended periods to alert others to the ambulance's presence.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 196,
@@ -2564,7 +2566,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 0,
     explanation: "A governor limits the maximum speed of the ambulance to ensure safe operation during emergency responses.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 197,
@@ -2577,7 +2579,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "When skidding, steer in the direction the rear of the vehicle is sliding to regain control of the ambulance.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 198,
@@ -2590,7 +2592,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The ambulance should be angled slightly to the right of the road to protect the crew and provide a clear path for other emergency vehicles.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 199,
@@ -2603,7 +2605,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Code 3 indicates an emergency response where the ambulance uses lights and sirens to expedite travel to the scene.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 200,
@@ -2616,7 +2618,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Code 2 indicates an urgent but non-life-threatening situation where the ambulance responds without using lights and sirens.",
-    category: "AMATS",
+    category: "Ambulance Management",
   },
   {
     id: 201,
@@ -3149,7 +3151,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Effective workplace communication involves gathering, conveying, and receiving information clearly and accurately to ensure patient safety, coordinated team operations, and efficient emergency response.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 242,
@@ -3162,7 +3164,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Shift change briefings transfer critical information about ongoing calls, patient status, equipment conditions, and any pending issues to ensure continuity of care and seamless operations between shifts.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 243,
@@ -3175,7 +3177,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Active listening involves fully concentrating on the speaker, understanding their message, responding appropriately, and remembering what was said for effective communication.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 244,
@@ -3188,7 +3190,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Accurate documentation provides a legal and medical record of patient care, protects providers in legal proceedings, ensures continuity of care between providers, and supports quality improvement efforts. Remember: if it wasn't documented, it wasn't done.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 245,
@@ -3214,7 +3216,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Effective teamwork ensures coordinated, efficient care that reduces errors, improves patient outcomes, and enhances provider safety and satisfaction. Clear communication, defined roles, and mutual respect are essential components.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 247,
@@ -3227,7 +3229,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "CRM utilizes all available resources — people, equipment, and information — to ensure safe and efficient operations. It emphasizes communication, situational awareness, teamwork, and decision-making to reduce errors and improve outcomes.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 248,
@@ -3240,7 +3242,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The team leader directs and coordinates team members, ensures tasks are completed in proper sequence, maintains situational awareness, and makes critical decisions for effective patient care. They also serve as the communication link with medical control.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 249,
@@ -3253,7 +3255,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Constructive feedback provides specific, actionable suggestions for improvement rather than vague criticism. It focuses on behaviors and outcomes, not personal attributes, helping colleagues grow professionally while maintaining positive working relationships.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 250,
@@ -3266,7 +3268,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Post-call debriefing is a structured review of the emergency call to identify what went well, what could be improved, and to reinforce best practices for future calls. It promotes continuous learning without assigning blame.",
-    category: "AMATS",
+    category: "Radio Communication",
   },
   {
     id: 251,

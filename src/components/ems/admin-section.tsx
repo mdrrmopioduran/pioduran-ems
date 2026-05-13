@@ -198,6 +198,8 @@ const MODEL_CONFIGS: ModelConfig[] = [
         { value: 'Trauma', label: 'Trauma' },
         { value: 'Medical Emergencies', label: 'Medical Emergencies' },
         { value: 'AMATS', label: 'AMATS' },
+        { value: 'Ambulance Management', label: 'Ambulance Management' },
+        { value: 'Radio Communication', label: 'Radio Communication' },
         { value: 'Legal-Ethical', label: 'Legal/Ethical' },
         { value: 'Drugs', label: 'Drugs' },
         { value: 'TESDA Standards', label: 'TESDA Standards' },
