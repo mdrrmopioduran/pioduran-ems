@@ -60,6 +60,22 @@ import {
   Stethoscope,
   ClipboardCheck,
   Users,
+  Settings,
+  Brain,
+  Key,
+  Server,
+  Thermometer,
+  Hash,
+  Eye,
+  EyeOff,
+  Save,
+  RotateCcw,
+  Info,
+  Globe,
+  Palette,
+  Sparkles,
+  Bot,
+  Slider,
 } from 'lucide-react'
 
 // ==================== TYPES ====================
@@ -1200,6 +1216,576 @@ function ModelTabContent({ config }: { config: ModelConfig }) {
   )
 }
 
+// ==================== APP SETTINGS TAB ====================
+const AI_PROVIDERS_ADMIN = [
+  { id: 'zai' as const, name: 'Z.ai (Default)', icon: '🤖', requiresKey: false, defaultModel: '', models: [] },
+  { id: 'openai' as const, name: 'OpenAI', icon: '⚡', requiresKey: true, defaultModel: 'gpt-4o-mini', models: ['gpt-4o', 'gpt-4o-mini', 'gpt-4-turbo', 'gpt-3.5-turbo'] },
+  { id: 'anthropic' as const, name: 'Anthropic', icon: '🧠', requiresKey: true, defaultModel: 'claude-sonnet-4-20250514', models: ['claude-sonnet-4-20250514', 'claude-haiku-4-20250514', 'claude-opus-4-20250514'] },
+  { id: 'google' as const, name: 'Google AI', icon: '✨', requiresKey: true, defaultModel: 'gemini-2.0-flash', models: ['gemini-2.0-flash', 'gemini-2.0-pro', 'gemini-1.5-pro', 'gemini-1.5-flash'] },
+  { id: 'custom' as const, name: 'Custom API', icon: '🔗', requiresKey: false, defaultModel: '', models: [] },
+]
+
+function AppSettingsTab() {
+  const { settings, updateSettings, progress, resetProgress } = useAppStore()
+  const [localAI, setLocalAI] = useState({ ...settings.ai })
+  const [showApiKey, setShowApiKey] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const [activeSettingsTab, setActiveSettingsTab] = useState('ai')
+
+  const currentProvider = AI_PROVIDERS_ADMIN.find(p => p.id === localAI.provider)
+
+  const handleSaveAI = () => {
+    updateSettings({ ai: { ...localAI } })
+    setSaved(true)
+    toast.success('AI settings saved successfully')
+    setTimeout(() => setSaved(false), 2000)
+  }
+
+  const handleResetAI = () => {
+    setLocalAI({
+      provider: 'zai',
+      apiKey: '',
+      model: '',
+      customEndpoint: '',
+      systemPrompt: '',
+      temperature: 0.7,
+      maxTokens: 1024,
+    })
+    updateSettings({
+      ai: {
+        provider: 'zai',
+        apiKey: '',
+        model: '',
+        customEndpoint: '',
+        systemPrompt: '',
+        temperature: 0.7,
+        maxTokens: 1024,
+      },
+    })
+    toast.success('AI settings reset to defaults')
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Settings sub-tabs */}
+      <Tabs value={activeSettingsTab} onValueChange={setActiveSettingsTab}>
+        <TabsList className="bg-muted/50">
+          <TabsTrigger value="ai" className="text-xs gap-1.5">
+            <Brain className="w-3.5 h-3.5" /> AI Assistant
+          </TabsTrigger>
+          <TabsTrigger value="app" className="text-xs gap-1.5">
+            <Settings className="w-3.5 h-3.5" /> App Settings
+          </TabsTrigger>
+          <TabsTrigger value="data" className="text-xs gap-1.5">
+            <Database className="w-3.5 h-3.5" /> Data Management
+          </TabsTrigger>
+        </TabsList>
+
+        {/* AI Settings Tab */}
+        <TabsContent value="ai" className="space-y-6 mt-4">
+          {/* Provider Selection */}
+          <Card className="card-modern">
+            <CardHeader>
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-ems-teal" /> AI Provider
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {AI_PROVIDERS_ADMIN.map((provider) => (
+                  <button
+                    key={provider.id}
+                    onClick={() => {
+                      const newAI = { ...localAI, provider: provider.id }
+                      if (provider.id !== localAI.provider) {
+                        newAI.model = provider.defaultModel
+                      }
+                      setLocalAI(newAI)
+                    }}
+                    className={cn(
+                      'flex items-center gap-3 p-4 rounded-xl border-2 transition-all text-left',
+                      localAI.provider === provider.id
+                        ? 'border-ems-teal bg-ems-teal/5 shadow-sm'
+                        : 'border-border hover:border-ems-teal/30'
+                    )}
+                  >
+                    <span className="text-2xl">{provider.icon}</span>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold">{provider.name}</p>
+                      <p className="text-[10px] text-muted-foreground">{provider.requiresKey ? 'API key required' : 'No key needed'}</p>
+                    </div>
+                    {localAI.provider === provider.id && (
+                      <Check className="w-4 h-4 text-ems-teal flex-shrink-0" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* API Configuration */}
+          {currentProvider?.requiresKey && (
+            <Card className="card-modern">
+              <CardHeader>
+                <CardTitle className="text-sm flex items-center gap-2">
+                  <Key className="w-4 h-4" /> API Configuration
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label className="text-xs font-medium">API Key</Label>
+                  <div className="relative">
+                    <Input
+                      type={showApiKey ? 'text' : 'password'}
+                      value={localAI.apiKey}
+                      onChange={(e) => setLocalAI({ ...localAI, apiKey: e.target.value })}
+                      placeholder="sk-... or your API key"
+                      className="pr-10 font-mono"
+                    />
+                    <button
+                      onClick={() => setShowApiKey(!showApiKey)}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:bg-muted rounded"
+                    >
+                      {showApiKey ? <EyeOff className="w-4 h-4 text-muted-foreground" /> : <Eye className="w-4 h-4 text-muted-foreground" />}
+                    </button>
+                  </div>
+                  <p className="text-[10px] text-muted-foreground flex items-center gap-1">
+                    <AlertTriangle className="w-3 h-3 text-amber-500" />
+                    Stored locally only. Never sent to our servers.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Custom Endpoint */}
+          {localAI.provider === 'custom' && (
+            <Card className="card-modern">
+              <CardHeader>
+                <CardTitle className="text-sm flex items-center gap-2">
+                  <Server className="w-4 h-4" /> Custom Endpoint
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label className="text-xs font-medium">Endpoint URL</Label>
+                  <Input
+                    value={localAI.customEndpoint}
+                    onChange={(e) => setLocalAI({ ...localAI, customEndpoint: e.target.value })}
+                    placeholder="https://your-api.com/v1/chat/completions"
+                    className="font-mono"
+                  />
+                  <p className="text-[10px] text-muted-foreground">Must support OpenAI-compatible chat completions format.</p>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-xs font-medium">API Key (optional)</Label>
+                  <Input
+                    type="password"
+                    value={localAI.apiKey}
+                    onChange={(e) => setLocalAI({ ...localAI, apiKey: e.target.value })}
+                    placeholder="Bearer token (optional)"
+                    className="font-mono"
+                  />
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Model & Parameters */}
+          <Card className="card-modern">
+            <CardHeader>
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Brain className="w-4 h-4" /> Model & Parameters
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {/* Model Selection */}
+              {currentProvider && (currentProvider.models.length > 0 || localAI.provider === 'custom') && (
+                <div className="space-y-2">
+                  <Label className="text-xs font-medium">Model</Label>
+                  {currentProvider.models.length > 0 ? (
+                    <Select
+                      value={localAI.model || currentProvider.defaultModel}
+                      onValueChange={(val) => setLocalAI({ ...localAI, model: val })}
+                    >
+                      <SelectTrigger className="text-sm">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {currentProvider.models.map((model) => (
+                          <SelectItem key={model} value={model}>{model}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  ) : (
+                    <Input
+                      value={localAI.model}
+                      onChange={(e) => setLocalAI({ ...localAI, model: e.target.value })}
+                      placeholder="Model name"
+                    />
+                  )}
+                </div>
+              )}
+
+              {/* Temperature */}
+              <div className="space-y-2">
+                <Label className="text-xs font-medium flex items-center justify-between">
+                  <span className="flex items-center gap-1.5">
+                    <Thermometer className="w-3.5 h-3.5" /> Temperature
+                  </span>
+                  <span className="font-mono text-muted-foreground">{localAI.temperature.toFixed(1)}</span>
+                </Label>
+                <div className="flex items-center gap-3">
+                  <span className="text-[10px] text-muted-foreground w-12">Precise</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.1}
+                    value={localAI.temperature}
+                    onChange={(e) => setLocalAI({ ...localAI, temperature: parseFloat(e.target.value) })}
+                    className="flex-1 accent-ems-teal"
+                  />
+                  <span className="text-[10px] text-muted-foreground w-12 text-right">Creative</span>
+                </div>
+              </div>
+
+              {/* Max Tokens */}
+              <div className="space-y-2">
+                <Label className="text-xs font-medium flex items-center gap-1.5">
+                  <Hash className="w-3.5 h-3.5" /> Max Tokens
+                </Label>
+                <Select
+                  value={String(localAI.maxTokens)}
+                  onValueChange={(val) => setLocalAI({ ...localAI, maxTokens: Number(val) })}
+                >
+                  <SelectTrigger className="text-sm">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="256">256 (Short)</SelectItem>
+                    <SelectItem value="512">512 (Medium)</SelectItem>
+                    <SelectItem value="1024">1024 (Default)</SelectItem>
+                    <SelectItem value="2048">2048 (Long)</SelectItem>
+                    <SelectItem value="4096">4096 (Very Long)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* System Prompt */}
+          <Card className="card-modern">
+            <CardHeader>
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Bot className="w-4 h-4" /> System Prompt
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <Textarea
+                value={localAI.systemPrompt}
+                onChange={(e) => setLocalAI({ ...localAI, systemPrompt: e.target.value })}
+                placeholder="Leave empty to use the default EMS Mentor AI system prompt..."
+                rows={8}
+                className="text-xs font-mono resize-y"
+              />
+              <p className="text-[10px] text-muted-foreground flex items-center gap-1">
+                <Info className="w-3 h-3" />
+                Custom system prompt. If empty, the default EMS Mentor AI prompt will be used.
+              </p>
+            </CardContent>
+          </Card>
+
+          {/* Save / Reset Buttons */}
+          <div className="flex items-center gap-3">
+            <Button
+              onClick={handleSaveAI}
+              className={cn(
+                'gap-2',
+                saved ? 'bg-green-600 hover:bg-green-600' : 'bg-ems-teal hover:bg-ems-teal/90 text-white'
+              )}
+            >
+              {saved ? <><Check className="w-4 h-4" /> Saved!</> : <><Save className="w-4 h-4" /> Save AI Settings</>}
+            </Button>
+            <Button variant="outline" onClick={handleResetAI} className="gap-2">
+              <RotateCcw className="w-4 h-4" /> Reset to Defaults
+            </Button>
+          </div>
+
+          {/* Current Config Summary */}
+          <Card className="bg-muted/30 border-dashed">
+            <CardContent className="p-4">
+              <p className="text-xs font-semibold text-muted-foreground mb-2">Current AI Configuration</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="p-2 rounded-lg bg-background border">
+                  <p className="text-[10px] text-muted-foreground">Provider</p>
+                  <p className="text-xs font-semibold">{AI_PROVIDERS_ADMIN.find(p => p.id === localAI.provider)?.icon} {AI_PROVIDERS_ADMIN.find(p => p.id === localAI.provider)?.name}</p>
+                </div>
+                <div className="p-2 rounded-lg bg-background border">
+                  <p className="text-[10px] text-muted-foreground">Model</p>
+                  <p className="text-xs font-semibold font-mono">{localAI.model || (localAI.provider === 'zai' ? 'Default' : 'Not set')}</p>
+                </div>
+                <div className="p-2 rounded-lg bg-background border">
+                  <p className="text-[10px] text-muted-foreground">API Key</p>
+                  <p className="text-xs font-semibold font-mono">
+                    {localAI.provider === 'zai' ? 'Not needed' : localAI.apiKey ? `${localAI.apiKey.slice(0, 8)}...` : '❌ Not set'}
+                  </p>
+                </div>
+                <div className="p-2 rounded-lg bg-background border">
+                  <p className="text-[10px] text-muted-foreground">Temperature</p>
+                  <p className="text-xs font-semibold font-mono">{localAI.temperature}</p>
+                </div>
+                <div className="p-2 rounded-lg bg-background border">
+                  <p className="text-[10px] text-muted-foreground">Max Tokens</p>
+                  <p className="text-xs font-semibold font-mono">{localAI.maxTokens}</p>
+                </div>
+                <div className="p-2 rounded-lg bg-background border">
+                  <p className="text-[10px] text-muted-foreground">Custom Prompt</p>
+                  <p className="text-xs font-semibold">{localAI.systemPrompt ? '✅ Custom' : 'Default'}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* App Settings Tab */}
+        <TabsContent value="app" className="space-y-6 mt-4">
+          <Card className="card-modern">
+            <CardHeader>
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Palette className="w-4 h-4" /> Appearance
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label className="text-xs font-medium">Theme</Label>
+                  <Select
+                    value={settings.theme}
+                    onValueChange={(val) => updateSettings({ theme: val as 'light' | 'dark' })}
+                  >
+                    <SelectTrigger className="text-sm">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="light">☀️ Light</SelectItem>
+                      <SelectItem value="dark">🌙 Dark</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-xs font-medium">Language</Label>
+                  <Select
+                    value={settings.language}
+                    onValueChange={(val) => updateSettings({ language: val as 'en' | 'fil' })}
+                  >
+                    <SelectTrigger className="text-sm">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="en">🇺🇸 English</SelectItem>
+                      <SelectItem value="fil">🇵🇭 Filipino</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-xs font-medium">Font Size</Label>
+                  <Select
+                    value={settings.fontSize}
+                    onValueChange={(val) => updateSettings({ fontSize: val as 'small' | 'medium' | 'large' })}
+                  >
+                    <SelectTrigger className="text-sm">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="small">Small</SelectItem>
+                      <SelectItem value="medium">Medium</SelectItem>
+                      <SelectItem value="large">Large</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-xs font-medium">Accent Color</Label>
+                  <Select
+                    value={settings.accentColor}
+                    onValueChange={(val) => updateSettings({ accentColor: val as 'navy' | 'teal' | 'red' })}
+                  >
+                    <SelectTrigger className="text-sm">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="navy">🫐 Navy</SelectItem>
+                      <SelectItem value="teal">🩺 Teal</SelectItem>
+                      <SelectItem value="red">🚑 Red</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
+                <div>
+                  <p className="text-xs font-medium">High Contrast Mode</p>
+                  <p className="text-[10px] text-muted-foreground">Increases contrast for better readability</p>
+                </div>
+                <Switch
+                  checked={settings.highContrast}
+                  onCheckedChange={(checked) => updateSettings({ highContrast: checked })}
+                />
+              </div>
+
+              <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
+                <div>
+                  <p className="text-xs font-medium">Reduced Motion</p>
+                  <p className="text-[10px] text-muted-foreground">Minimize animations</p>
+                </div>
+                <Switch
+                  checked={settings.reducedMotion}
+                  onCheckedChange={(checked) => updateSettings({ reducedMotion: checked })}
+                />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="card-modern">
+            <CardHeader>
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Globe className="w-4 h-4" /> Learning Preferences
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label className="text-xs font-medium">Learning Mode</Label>
+                <Select
+                  value={settings.learningMode}
+                  onValueChange={(val) => updateSettings({ learningMode: val as 'learning' | 'quickReview' })}
+                >
+                  <SelectTrigger className="text-sm">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="learning">🎓 Learning (Full content)</SelectItem>
+                    <SelectItem value="quickReview">🚀 Quick Review (Condensed)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-2">
+                <Label className="text-xs font-medium">Daily Goal (minutes)</Label>
+                <Select
+                  value={String(settings.dailyGoalMinutes)}
+                  onValueChange={(val) => updateSettings({ dailyGoalMinutes: Number(val) })}
+                >
+                  <SelectTrigger className="text-sm">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="5">5 min</SelectItem>
+                    <SelectItem value="15">15 min</SelectItem>
+                    <SelectItem value="30">30 min</SelectItem>
+                    <SelectItem value="60">60 min</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
+                <div>
+                  <p className="text-xs font-medium">Text-to-Speech</p>
+                  <p className="text-[10px] text-muted-foreground">Read content aloud</p>
+                </div>
+                <Switch
+                  checked={settings.textToSpeech}
+                  onCheckedChange={(checked) => updateSettings({ textToSpeech: checked })}
+                />
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Data Management Tab */}
+        <TabsContent value="data" className="space-y-6 mt-4">
+          <Card className="card-modern">
+            <CardHeader>
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Database className="w-4 h-4" /> User Data
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="p-3 rounded-lg bg-muted/30 text-center">
+                  <p className="text-lg font-bold">{progress.xp}</p>
+                  <p className="text-[10px] text-muted-foreground">Total XP</p>
+                </div>
+                <div className="p-3 rounded-lg bg-muted/30 text-center">
+                  <p className="text-lg font-bold">{progress.readTopics.length}</p>
+                  <p className="text-[10px] text-muted-foreground">Topics Read</p>
+                </div>
+                <div className="p-3 rounded-lg bg-muted/30 text-center">
+                  <p className="text-lg font-bold">{progress.quizScores.length}</p>
+                  <p className="text-[10px] text-muted-foreground">Quizzes Taken</p>
+                </div>
+                <div className="p-3 rounded-lg bg-muted/30 text-center">
+                  <p className="text-lg font-bold">{progress.badges.length}</p>
+                  <p className="text-[10px] text-muted-foreground">Badges Earned</p>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800/50">
+                <p className="text-sm font-medium text-red-700 dark:text-red-400 flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4" /> Danger Zone
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Reset all user progress. This cannot be undone.
+                </p>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  className="mt-3 gap-2"
+                  onClick={() => {
+                    if (confirm('Are you sure you want to reset ALL progress? This cannot be undone!')) {
+                      resetProgress()
+                      toast.success('All progress has been reset')
+                    }
+                  }}
+                >
+                  <Trash2 className="w-4 h-4" /> Reset All Progress
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="card-modern">
+            <CardHeader>
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Info className="w-4 h-4" /> Storage Info
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-muted-foreground">Settings Storage</span>
+                  <span className="font-mono">ems-settings</span>
+                </div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-muted-foreground">Progress Storage</span>
+                  <span className="font-mono">ems-progress</span>
+                </div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-muted-foreground">AI Provider</span>
+                  <span className="font-mono">{settings.ai.provider}</span>
+                </div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-muted-foreground">AI Key Set</span>
+                  <span className="font-mono">{settings.ai.apiKey ? '✅ Yes' : '❌ No'}</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  )
+}
+
 // ==================== MAIN ADMIN SECTION ====================
 export function AdminSection() {
   const [activeTab, setActiveTab] = useState('roadmapTopic')
@@ -1309,6 +1895,14 @@ export function AdminSection() {
                     <span className="sm:hidden">{cfg.label.split(' ')[0]}</span>
                   </TabsTrigger>
                 ))}
+                <TabsTrigger
+                  value="app-settings"
+                  className="text-xs gap-1.5 px-2.5 py-1.5 data-[state=active]:bg-ems-teal data-[state=active]:text-white rounded-md"
+                >
+                  <Settings className="w-4 h-4" />
+                  <span className="hidden sm:inline">App Settings</span>
+                  <span className="sm:hidden">Settings</span>
+                </TabsTrigger>
               </TabsList>
             </div>
 
@@ -1319,6 +1913,11 @@ export function AdminSection() {
                 ) : null}
               </TabsContent>
             ))}
+            <TabsContent value="app-settings" className="p-4 sm:p-6">
+              {activeTab === 'app-settings' ? (
+                <AppSettingsTab />
+              ) : null}
+            </TabsContent>
           </Tabs>
         </CardContent>
       </Card>

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-const EMS_SYSTEM_PROMPT = `You are EMS Mentor AI, an expert study assistant for the PIO DURAN EMS NCII (Emergency Medical Service National Certificate II) TESDA certification program in the Philippines.
+const DEFAULT_SYSTEM_PROMPT = `You are EMS Mentor AI, an expert study assistant for the PIO DURAN EMS NCII (Emergency Medical Service National Certificate II) TESDA certification program in the Philippines.
 
 Your role:
 - Help students prepare for the TESDA EMS NCII competency assessment
@@ -44,10 +44,209 @@ interface ChatMessage {
   content: string
 }
 
+interface AIConfig {
+  provider: 'zai' | 'openai' | 'anthropic' | 'google' | 'custom'
+  apiKey: string
+  model: string
+  customEndpoint: string
+  systemPrompt: string
+  temperature: number
+  maxTokens: number
+}
+
+// ==================== Provider-specific call functions ====================
+
+async function callZAI(messages: { role: string; content: string }[]): Promise<string> {
+  const ZAI = (await import('z-ai-web-dev-sdk')).default
+  const zai = await ZAI.create()
+
+  const completion = await zai.chat.completions.create({
+    messages: messages as { role: 'user' | 'assistant'; content: string }[],
+    thinking: { type: 'disabled' },
+  })
+
+  const response = completion.choices[0]?.message?.content
+  if (!response || response.trim().length === 0) {
+    throw new Error('AI returned an empty response')
+  }
+  return response
+}
+
+async function callOpenAI(
+  messages: { role: string; content: string }[],
+  config: AIConfig
+): Promise<string> {
+  const model = config.model || 'gpt-4o-mini'
+  const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${config.apiKey}`,
+    },
+    body: JSON.stringify({
+      model,
+      messages,
+      temperature: config.temperature ?? 0.7,
+      max_tokens: config.maxTokens || 1024,
+    }),
+  })
+
+  if (!response.ok) {
+    const err = await response.text()
+    throw new Error(`OpenAI API error (${response.status}): ${err}`)
+  }
+
+  const data = await response.json()
+  const content = data.choices?.[0]?.message?.content
+  if (!content) throw new Error('No response from OpenAI')
+  return content
+}
+
+async function callAnthropic(
+  messages: { role: string; content: string }[],
+  config: AIConfig
+): Promise<string> {
+  const model = config.model || 'claude-sonnet-4-20250514'
+
+  // Anthropic expects system as a separate top-level param
+  const systemMsg = messages.find(m => m.role === 'system' || m.role === 'assistant')?.content || ''
+  const chatMsgs = messages.filter(m => m.role !== 'system' && m.role !== 'assistant' || messages.indexOf(m) > 0)
+
+  // Convert to Anthropic format (only user/assistant)
+  const anthropicMsgs = chatMsgs.map(m => ({
+    role: m.role === 'assistant' ? 'assistant' : 'user',
+    content: m.content,
+  }))
+
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': config.apiKey,
+      'anthropic-version': '2023-06-01',
+    },
+    body: JSON.stringify({
+      model,
+      max_tokens: config.maxTokens || 1024,
+      system: systemMsg,
+      messages: anthropicMsgs,
+    }),
+  })
+
+  if (!response.ok) {
+    const err = await response.text()
+    throw new Error(`Anthropic API error (${response.status}): ${err}`)
+  }
+
+  const data = await response.json()
+  const content = data.content?.[0]?.text
+  if (!content) throw new Error('No response from Anthropic')
+  return content
+}
+
+async function callGoogle(
+  messages: { role: string; content: string }[],
+  config: AIConfig
+): Promise<string> {
+  const model = config.model || 'gemini-2.0-flash'
+
+  // Convert to Gemini format
+  const contents = messages
+    .filter(m => m.role !== 'system')
+    .map(m => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content }],
+    }))
+
+  const systemInstruction = messages.find(m => m.role === 'system' || m.role === 'assistant')?.content
+
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${config.apiKey}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents,
+        systemInstruction: systemInstruction ? { parts: [{ text: systemInstruction }] } : undefined,
+        generationConfig: {
+          temperature: config.temperature ?? 0.7,
+          maxOutputTokens: config.maxTokens || 1024,
+        },
+      }),
+    }
+  )
+
+  if (!response.ok) {
+    const err = await response.text()
+    throw new Error(`Google AI API error (${response.status}): ${err}`)
+  }
+
+  const data = await response.json()
+  const content = data.candidates?.[0]?.content?.parts?.[0]?.text
+  if (!content) throw new Error('No response from Google AI')
+  return content
+}
+
+async function callCustom(
+  messages: { role: string; content: string }[],
+  config: AIConfig
+): Promise<string> {
+  if (!config.customEndpoint) {
+    throw new Error('Custom endpoint URL is required')
+  }
+
+  // Try OpenAI-compatible format (most providers support this)
+  const response = await fetch(config.customEndpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(config.apiKey ? { 'Authorization': `Bearer ${config.apiKey}` } : {}),
+    },
+    body: JSON.stringify({
+      model: config.model || 'default',
+      messages,
+      temperature: config.temperature ?? 0.7,
+      max_tokens: config.maxTokens || 1024,
+    }),
+  })
+
+  if (!response.ok) {
+    const err = await response.text()
+    throw new Error(`Custom API error (${response.status}): ${err}`)
+  }
+
+  const data = await response.json()
+
+  // Try OpenAI response format first
+  if (data.choices?.[0]?.message?.content) {
+    return data.choices[0].message.content
+  }
+
+  // Try Anthropic response format
+  if (data.content?.[0]?.text) {
+    return data.content[0].text
+  }
+
+  // Try Google response format
+  if (data.candidates?.[0]?.content?.parts?.[0]?.text) {
+    return data.candidates[0].content.parts[0].text
+  }
+
+  // Fallback: try to extract text from unknown format
+  const text = typeof data === 'string' ? data : JSON.stringify(data)
+  throw new Error(`Unexpected response format from custom endpoint: ${text.slice(0, 200)}`)
+}
+
+// ==================== Main handler ====================
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { messages, sessionId } = body as { messages: ChatMessage[]; sessionId?: string }
+    const { messages, sessionId, aiConfig } = body as {
+      messages: ChatMessage[]
+      sessionId?: string
+      aiConfig?: AIConfig
+    }
 
     if (!messages || !Array.isArray(messages) || messages.length === 0) {
       return NextResponse.json(
@@ -64,36 +263,87 @@ export async function POST(request: NextRequest) {
           { status: 400 }
         )
       }
-      if (msg.content.length > 2000) {
+      if (msg.content.length > 4000) {
         return NextResponse.json(
-          { error: 'Message content must be under 2000 characters' },
+          { error: 'Message content must be under 4000 characters' },
           { status: 400 }
         )
       }
     }
 
-    // Limit conversation history to last 20 messages to prevent token overflow
+    // Limit conversation history to last 20 messages
     const trimmedMessages = messages.slice(-20)
+
+    // Determine provider and settings
+    const provider = aiConfig?.provider || 'zai'
+    const systemPrompt = aiConfig?.systemPrompt || DEFAULT_SYSTEM_PROMPT
 
     // Build the messages array for the LLM
     const llmMessages = [
-      { role: 'assistant' as const, content: EMS_SYSTEM_PROMPT },
+      { role: provider === 'anthropic' ? 'system' : 'system', content: systemPrompt },
       ...trimmedMessages.map((msg: ChatMessage) => ({
         role: msg.role as 'user' | 'assistant',
         content: msg.content,
       })),
     ]
 
-    // Use z-ai-web-dev-sdk
-    const ZAI = (await import('z-ai-web-dev-sdk')).default
-    const zai = await ZAI.create()
+    let aiResponse: string
 
-    const completion = await zai.chat.completions.create({
-      messages: llmMessages,
-      thinking: { type: 'disabled' },
-    })
+    switch (provider) {
+      case 'openai':
+        if (!aiConfig?.apiKey) {
+          return NextResponse.json(
+            { error: 'OpenAI API key is required. Configure it in AI Settings.' },
+            { status: 400 }
+          )
+        }
+        aiResponse = await callOpenAI(llmMessages, aiConfig)
+        break
 
-    const aiResponse = completion.choices[0]?.message?.content
+      case 'anthropic':
+        if (!aiConfig?.apiKey) {
+          return NextResponse.json(
+            { error: 'Anthropic API key is required. Configure it in AI Settings.' },
+            { status: 400 }
+          )
+        }
+        aiResponse = await callAnthropic(llmMessages, aiConfig)
+        break
+
+      case 'google':
+        if (!aiConfig?.apiKey) {
+          return NextResponse.json(
+            { error: 'Google AI API key is required. Configure it in AI Settings.' },
+            { status: 400 }
+          )
+        }
+        aiResponse = await callGoogle(llmMessages, aiConfig)
+        break
+
+      case 'custom':
+        if (!aiConfig?.customEndpoint) {
+          return NextResponse.json(
+            { error: 'Custom endpoint URL is required. Configure it in AI Settings.' },
+            { status: 400 }
+          )
+        }
+        aiResponse = await callCustom(llmMessages, aiConfig)
+        break
+
+      case 'zai':
+      default:
+        // Use z-ai-web-dev-sdk (default, no API key needed)
+        // For ZAI, we pass the system prompt as the first assistant message
+        const zaiMessages = [
+          { role: 'assistant' as const, content: systemPrompt },
+          ...trimmedMessages.map((msg: ChatMessage) => ({
+            role: msg.role as 'user' | 'assistant',
+            content: msg.content,
+          })),
+        ]
+        aiResponse = await callZAI(zaiMessages)
+        break
+    }
 
     if (!aiResponse || aiResponse.trim().length === 0) {
       return NextResponse.json(
@@ -106,6 +356,7 @@ export async function POST(request: NextRequest) {
       success: true,
       response: aiResponse,
       sessionId: sessionId || Date.now().toString(),
+      provider,
     })
   } catch (error) {
     console.error('Chat API error:', error)

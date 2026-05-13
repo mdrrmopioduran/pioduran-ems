@@ -45,6 +45,16 @@ export interface ProgressData {
   favoriteAcronyms: string[] // acronyms the user has favorited
 }
 
+export interface AISettings {
+  provider: 'zai' | 'openai' | 'anthropic' | 'google' | 'custom'
+  apiKey: string
+  model: string
+  customEndpoint: string
+  systemPrompt: string
+  temperature: number
+  maxTokens: number
+}
+
 export interface AppSettings {
   theme: 'light' | 'dark'
   fontSize: 'small' | 'medium' | 'large'
@@ -58,6 +68,8 @@ export interface AppSettings {
   learningMode: 'learning' | 'quickReview'
   dailyGoalMinutes: number
   language: 'en' | 'fil'
+  // AI Assistant settings
+  ai: AISettings
 }
 
 interface AppState {
@@ -126,6 +138,16 @@ const defaultProgress: ProgressData = {
   favoriteAcronyms: [],
 }
 
+const defaultAISettings: AISettings = {
+  provider: 'zai',
+  apiKey: '',
+  model: '',
+  customEndpoint: '',
+  systemPrompt: '',
+  temperature: 0.7,
+  maxTokens: 1024,
+}
+
 const defaultSettings: AppSettings = {
   theme: 'light',
   fontSize: 'medium',
@@ -138,6 +160,7 @@ const defaultSettings: AppSettings = {
   learningMode: 'learning',
   dailyGoalMinutes: 15,
   language: 'en',
+  ai: defaultAISettings,
 }
 
 // Badge definitions
@@ -595,6 +618,10 @@ if (typeof window !== 'undefined') {
     language: storedSettings.language || 'en',
     ttsVoice: storedSettings.ttsVoice || 'jam',
     ttsSpeed: storedSettings.ttsSpeed ?? 1.0,
+    ai: {
+      ...defaultAISettings,
+      ...(storedSettings.ai || {}),
+    },
   }
 
   useAppStore.setState({

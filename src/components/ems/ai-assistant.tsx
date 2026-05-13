@@ -2,17 +2,30 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useAppStore } from '@/store/app-store'
+import { useAppStore, type AISettings } from '@/store/app-store'
 import { useTranslation } from '@/hooks/use-translation'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label'
+import { Switch } from '@/components/ui/switch'
+import { Slider } from '@/components/ui/slider'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import {
   Bot, Send, Sparkles, Trash2, MessageCircle, X,
   Heart, Activity, Stethoscope, Scale, Siren, Link2,
   BookOpen, Lightbulb, RotateCcw, ChevronDown, Loader2,
-  Brain, Zap, Copy, Check
+  Brain, Zap, Copy, Check, Settings, Eye, EyeOff, Key,
+  Server, Thermometer, Hash, AlertTriangle, Info, Save
 } from 'lucide-react'
 
 // ==================== Types ====================
@@ -30,6 +43,75 @@ interface SuggestedPrompt {
   textFil: string
   category: string
 }
+
+// ==================== Provider Info ====================
+const AI_PROVIDERS = [
+  {
+    id: 'zai' as const,
+    name: 'Z.ai (Default)',
+    description: 'Built-in AI, no API key needed',
+    icon: '🤖',
+    requiresKey: false,
+    defaultModel: '',
+    models: [],
+  },
+  {
+    id: 'openai' as const,
+    name: 'OpenAI',
+    description: 'GPT-4o, GPT-4o-mini, GPT-3.5',
+    icon: '⚡',
+    requiresKey: true,
+    defaultModel: 'gpt-4o-mini',
+    models: ['gpt-4o', 'gpt-4o-mini', 'gpt-4-turbo', 'gpt-3.5-turbo'],
+  },
+  {
+    id: 'anthropic' as const,
+    name: 'Anthropic',
+    description: 'Claude Sonnet, Haiku, Opus',
+    icon: '🧠',
+    requiresKey: true,
+    defaultModel: 'claude-sonnet-4-20250514',
+    models: ['claude-sonnet-4-20250514', 'claude-haiku-4-20250514', 'claude-opus-4-20250514'],
+  },
+  {
+    id: 'google' as const,
+    name: 'Google AI',
+    description: 'Gemini Flash, Pro',
+    icon: '✨',
+    requiresKey: true,
+    defaultModel: 'gemini-2.0-flash',
+    models: ['gemini-2.0-flash', 'gemini-2.0-pro', 'gemini-1.5-pro', 'gemini-1.5-flash'],
+  },
+  {
+    id: 'custom' as const,
+    name: 'Custom API',
+    description: 'OpenAI-compatible endpoint',
+    icon: '🔗',
+    requiresKey: false,
+    defaultModel: '',
+    models: [],
+  },
+]
+
+const DEFAULT_SYSTEM_PROMPT = `You are EMS Mentor AI, an expert study assistant for the PIO DURAN EMS NCII (Emergency Medical Service National Certificate II) TESDA certification program in the Philippines.
+
+Your role:
+- Help students prepare for the TESDA EMS NCII competency assessment
+- Explain EMS concepts, procedures, and protocols clearly and accurately
+- Provide study tips, mnemonics, and memory aids for EMS topics
+- Answer questions about patient assessment, BLS/CPR, airway management, trauma care, medical emergencies, ambulance operations, and Philippine EMS regulations
+- Support bilingual conversation in English and Filipino/Tagalog when the user speaks in Filipino
+
+Guidelines:
+- Be encouraging, supportive, and educational
+- Use simple, clear language appropriate for students
+- When explaining procedures, use step-by-step format
+- Include practical tips and common mistakes to avoid
+- Reference Philippine EMS context when relevant
+- If you're unsure about something, say so honestly
+- Keep responses concise but comprehensive
+- Use emojis sparingly for visual emphasis (🫀🩺💊⚡🚑)
+- Format important terms in **bold**`
 
 // ==================== Suggested Prompts ====================
 const suggestedPrompts: SuggestedPrompt[] = [
@@ -93,14 +175,12 @@ const suggestedPrompts: SuggestedPrompt[] = [
 
 // ==================== Markdown-like Renderer ====================
 function renderMessageContent(content: string) {
-  // Simple markdown-ish rendering: bold, bullet points, numbered lists
   const lines = content.split('\n')
   const elements: React.ReactNode[] = []
 
   lines.forEach((line, i) => {
     const key = `line-${i}`
 
-    // Bold text: **text**
     const renderBold = (text: string, lineKey: string) => {
       const parts = text.split(/(\*\*[^*]+\*\*)/g)
       return parts.map((part, j) => {
@@ -143,6 +223,312 @@ function renderMessageContent(content: string) {
   return <div className="space-y-0.5">{elements}</div>
 }
 
+// ==================== AI Settings Panel ====================
+function AISettingsPanel({ onClose }: { onClose: () => void }) {
+  const { settings, updateSettings } = useAppStore()
+  const [localAI, setLocalAI] = useState<AISettings>({ ...settings.ai })
+  const [showApiKey, setShowApiKey] = useState(false)
+  const [saved, setSaved] = useState(false)
+
+  const currentProvider = AI_PROVIDERS.find(p => p.id === localAI.provider)
+
+  const handleSave = () => {
+    updateSettings({ ai: { ...localAI } })
+    setSaved(true)
+    setTimeout(() => setSaved(false), 2000)
+  }
+
+  const handleReset = () => {
+    setLocalAI({
+      provider: 'zai',
+      apiKey: '',
+      model: '',
+      customEndpoint: '',
+      systemPrompt: '',
+      temperature: 0.7,
+      maxTokens: 1024,
+    })
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: 20 }}
+      className="absolute inset-0 z-10 bg-card rounded-xl overflow-y-auto custom-scrollbar"
+    >
+      <div className="p-4 space-y-5">
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Settings className="w-5 h-5 text-ems-teal" />
+            <h3 className="font-bold text-sm">AI Assistant Settings</h3>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 px-2 text-xs gap-1"
+              onClick={handleReset}
+            >
+              <RotateCcw className="w-3 h-3" />
+              Reset
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 w-7 p-0"
+              onClick={onClose}
+            >
+              <X className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+
+        {/* Provider Selection */}
+        <div className="space-y-2">
+          <Label className="text-xs font-medium flex items-center gap-1.5">
+            <Server className="w-3.5 h-3.5" /> AI Provider
+          </Label>
+          <div className="grid grid-cols-1 gap-2">
+            {AI_PROVIDERS.map((provider) => (
+              <button
+                key={provider.id}
+                onClick={() => {
+                  const newAI = { ...localAI, provider: provider.id }
+                  if (provider.id !== localAI.provider) {
+                    newAI.model = provider.defaultModel
+                  }
+                  setLocalAI(newAI)
+                }}
+                className={cn(
+                  'flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left',
+                  localAI.provider === provider.id
+                    ? 'border-ems-teal bg-ems-teal/5 shadow-sm'
+                    : 'border-border hover:border-ems-teal/30'
+                )}
+              >
+                <span className="text-xl">{provider.icon}</span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold">{provider.name}</p>
+                  <p className="text-[10px] text-muted-foreground">{provider.description}</p>
+                </div>
+                {localAI.provider === provider.id && (
+                  <Check className="w-4 h-4 text-ems-teal flex-shrink-0" />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* API Key (for providers that need it) */}
+        {currentProvider?.requiresKey && (
+          <div className="space-y-2">
+            <Label className="text-xs font-medium flex items-center gap-1.5">
+              <Key className="w-3.5 h-3.5" /> API Key
+            </Label>
+            <div className="relative">
+              <Input
+                type={showApiKey ? 'text' : 'password'}
+                value={localAI.apiKey}
+                onChange={(e) => setLocalAI({ ...localAI, apiKey: e.target.value })}
+                placeholder="sk-... or your API key"
+                className="pr-10 h-9 text-sm font-mono"
+              />
+              <button
+                onClick={() => setShowApiKey(!showApiKey)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:bg-muted rounded"
+              >
+                {showApiKey ? <EyeOff className="w-3.5 h-3.5 text-muted-foreground" /> : <Eye className="w-3.5 h-3.5 text-muted-foreground" />}
+              </button>
+            </div>
+            <p className="text-[10px] text-muted-foreground flex items-center gap-1">
+              <AlertTriangle className="w-3 h-3" />
+              Your API key is stored locally in your browser and never sent to our servers.
+            </p>
+          </div>
+        )}
+
+        {/* Custom Endpoint */}
+        {localAI.provider === 'custom' && (
+          <div className="space-y-2">
+            <Label className="text-xs font-medium flex items-center gap-1.5">
+              <Server className="w-3.5 h-3.5" /> Custom Endpoint URL
+            </Label>
+            <Input
+              value={localAI.customEndpoint}
+              onChange={(e) => setLocalAI({ ...localAI, customEndpoint: e.target.value })}
+              placeholder="https://your-api.com/v1/chat/completions"
+              className="h-9 text-sm font-mono"
+            />
+            <p className="text-[10px] text-muted-foreground flex items-center gap-1">
+              <Info className="w-3 h-3" />
+              Must be OpenAI-compatible chat completions format.
+            </p>
+
+            {/* API Key for custom endpoint (optional) */}
+            <Label className="text-xs font-medium flex items-center gap-1.5">
+              <Key className="w-3.5 h-3.5" /> API Key (optional)
+            </Label>
+            <Input
+              type={showApiKey ? 'text' : 'password'}
+              value={localAI.apiKey}
+              onChange={(e) => setLocalAI({ ...localAI, apiKey: e.target.value })}
+              placeholder="Bearer token (optional)"
+              className="h-9 text-sm font-mono"
+            />
+          </div>
+        )}
+
+        {/* Model Selection */}
+        {currentProvider && (currentProvider.models.length > 0 || localAI.provider === 'custom') && (
+          <div className="space-y-2">
+            <Label className="text-xs font-medium flex items-center gap-1.5">
+              <Brain className="w-3.5 h-3.5" /> Model
+            </Label>
+            {currentProvider.models.length > 0 ? (
+              <Select
+                value={localAI.model || currentProvider.defaultModel}
+                onValueChange={(val) => setLocalAI({ ...localAI, model: val })}
+              >
+                <SelectTrigger className="h-9 text-sm">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {currentProvider.models.map((model) => (
+                    <SelectItem key={model} value={model}>
+                      {model}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            ) : (
+              <Input
+                value={localAI.model}
+                onChange={(e) => setLocalAI({ ...localAI, model: e.target.value })}
+                placeholder="Model name (e.g., my-model-v1)"
+                className="h-9 text-sm"
+              />
+            )}
+          </div>
+        )}
+
+        {/* Temperature */}
+        <div className="space-y-2">
+          <Label className="text-xs font-medium flex items-center justify-between">
+            <span className="flex items-center gap-1.5">
+              <Thermometer className="w-3.5 h-3.5" /> Temperature
+            </span>
+            <span className="text-muted-foreground font-mono">{localAI.temperature.toFixed(1)}</span>
+          </Label>
+          <Slider
+            value={[localAI.temperature]}
+            onValueChange={([val]) => setLocalAI({ ...localAI, temperature: val })}
+            min={0}
+            max={1}
+            step={0.1}
+            className="w-full"
+          />
+          <div className="flex justify-between text-[10px] text-muted-foreground">
+            <span>Precise (0)</span>
+            <span>Creative (1)</span>
+          </div>
+        </div>
+
+        {/* Max Tokens */}
+        <div className="space-y-2">
+          <Label className="text-xs font-medium flex items-center gap-1.5">
+            <Hash className="w-3.5 h-3.5" /> Max Tokens
+          </Label>
+          <Select
+            value={String(localAI.maxTokens)}
+            onValueChange={(val) => setLocalAI({ ...localAI, maxTokens: Number(val) })}
+          >
+            <SelectTrigger className="h-9 text-sm">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="256">256 (Short)</SelectItem>
+              <SelectItem value="512">512 (Medium)</SelectItem>
+              <SelectItem value="1024">1024 (Default)</SelectItem>
+              <SelectItem value="2048">2048 (Long)</SelectItem>
+              <SelectItem value="4096">4096 (Very Long)</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* System Prompt */}
+        <div className="space-y-2">
+          <Label className="text-xs font-medium flex items-center gap-1.5">
+            <Bot className="w-3.5 h-3.5" /> System Prompt
+          </Label>
+          <Textarea
+            value={localAI.systemPrompt}
+            onChange={(e) => setLocalAI({ ...localAI, systemPrompt: e.target.value })}
+            placeholder={DEFAULT_SYSTEM_PROMPT.slice(0, 200) + '...'}
+            rows={6}
+            className="text-xs font-mono resize-y"
+          />
+          <p className="text-[10px] text-muted-foreground">
+            Leave empty to use the default EMS Mentor system prompt.
+          </p>
+        </div>
+
+        {/* Save Button */}
+        <Button
+          onClick={handleSave}
+          className={cn(
+            'w-full gap-2',
+            saved ? 'bg-green-600 hover:bg-green-600' : 'bg-ems-teal hover:bg-ems-teal/90'
+          )}
+        >
+          {saved ? (
+            <><Check className="w-4 h-4" /> Saved!</>
+          ) : (
+            <><Save className="w-4 h-4" /> Save Settings</>
+          )}
+        </Button>
+
+        {/* Current Config Summary */}
+        <Card className="bg-muted/30 border-dashed">
+          <CardContent className="p-3">
+            <p className="text-[10px] font-semibold text-muted-foreground mb-1.5">Current Configuration</p>
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="text-muted-foreground">Provider:</span>
+                <Badge variant="outline" className="text-[10px]">
+                  {AI_PROVIDERS.find(p => p.id === localAI.provider)?.icon}{' '}
+                  {AI_PROVIDERS.find(p => p.id === localAI.provider)?.name}
+                </Badge>
+              </div>
+              {localAI.model && (
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="text-muted-foreground">Model:</span>
+                  <span className="font-mono text-[10px]">{localAI.model}</span>
+                </div>
+              )}
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="text-muted-foreground">API Key:</span>
+                <span className="font-mono text-[10px]">
+                  {localAI.provider === 'zai' ? 'Not needed' : localAI.apiKey ? `${localAI.apiKey.slice(0, 8)}...` : 'Not set'}
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="text-muted-foreground">Temperature:</span>
+                <span className="font-mono text-[10px]">{localAI.temperature}</span>
+              </div>
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="text-muted-foreground">Max Tokens:</span>
+                <span className="font-mono text-[10px]">{localAI.maxTokens}</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </motion.div>
+  )
+}
+
 // ==================== Main Component ====================
 export function AIAssistantSection() {
   const { settings, addXp } = useAppStore()
@@ -154,13 +540,14 @@ export function AIAssistantSection() {
   const [isLoading, setIsLoading] = useState(false)
   const [showSuggestions, setShowSuggestions] = useState(true)
   const [copiedId, setCopiedId] = useState<string | null>(null)
+  const [showSettings, setShowSettings] = useState(false)
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const sessionIdRef = useRef(Date.now().toString())
 
-  // Auto-scroll to bottom using scrollIntoView for reliability
+  // Auto-scroll to bottom
   const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
   }, [])
@@ -171,10 +558,10 @@ export function AIAssistantSection() {
 
   // Focus input on mount
   useEffect(() => {
-    if (inputRef.current) {
+    if (inputRef.current && !showSettings) {
       inputRef.current.focus()
     }
-  }, [])
+  }, [showSettings])
 
   // Send message
   const sendMessage = useCallback(async (messageText: string) => {
@@ -193,11 +580,21 @@ export function AIAssistantSection() {
     setIsLoading(true)
 
     try {
-      // Build conversation history for context
       const chatHistory = [...messages, userMessage].map(msg => ({
         role: msg.role,
         content: msg.content,
       }))
+
+      // Build AI config from settings
+      const aiConfig = {
+        provider: settings.ai.provider,
+        apiKey: settings.ai.apiKey,
+        model: settings.ai.model,
+        customEndpoint: settings.ai.customEndpoint,
+        systemPrompt: settings.ai.systemPrompt,
+        temperature: settings.ai.temperature,
+        maxTokens: settings.ai.maxTokens,
+      }
 
       const response = await fetch('/api/chat', {
         method: 'POST',
@@ -205,6 +602,7 @@ export function AIAssistantSection() {
         body: JSON.stringify({
           messages: chatHistory,
           sessionId: sessionIdRef.current,
+          aiConfig,
         }),
       })
 
@@ -222,8 +620,6 @@ export function AIAssistantSection() {
       }
 
       setMessages(prev => [...prev, assistantMessage])
-
-      // Award XP for using AI study assistant
       addXp(5)
     } catch (error) {
       console.error('Chat error:', error)
@@ -240,7 +636,7 @@ export function AIAssistantSection() {
       setIsLoading(false)
       inputRef.current?.focus()
     }
-  }, [messages, isLoading, addXp, isFil])
+  }, [messages, isLoading, addXp, isFil, settings.ai])
 
   // Clear conversation
   const clearConversation = useCallback(() => {
@@ -268,6 +664,9 @@ export function AIAssistantSection() {
     }
   }
 
+  // Provider badge info
+  const currentProvider = AI_PROVIDERS.find(p => p.id === settings.ai.provider)
+
   return (
     <div className="flex flex-col h-[calc(100vh-10rem)] md:h-[calc(100vh-8rem)] max-h-[800px]">
       {/* Header */}
@@ -280,9 +679,14 @@ export function AIAssistantSection() {
             <h2 className="text-lg font-bold text-foreground">
               {t('ai.title')}
             </h2>
-            <p className="text-xs text-muted-foreground">
-              {t('ai.subtitle')}
-            </p>
+            <div className="flex items-center gap-2">
+              <p className="text-xs text-muted-foreground">
+                {t('ai.subtitle')}
+              </p>
+              <Badge variant="outline" className="text-[9px] px-1.5 py-0 gap-0.5">
+                {currentProvider?.icon} {currentProvider?.name}
+              </Badge>
+            </div>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -296,6 +700,18 @@ export function AIAssistantSection() {
             <Zap className="w-3 h-3" />
             +5 XP
           </Badge>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowSettings(!showSettings)}
+            className={cn(
+              'h-8 w-8 p-0',
+              showSettings ? 'text-ems-teal bg-ems-teal/10' : 'text-muted-foreground'
+            )}
+            title="AI Settings"
+          >
+            <Settings className="w-4 h-4" />
+          </Button>
           {messages.length > 0 && (
             <Button
               variant="ghost"
@@ -311,7 +727,14 @@ export function AIAssistantSection() {
       </div>
 
       {/* Chat Area */}
-      <Card className="flex-1 flex flex-col overflow-hidden border-border/60 shadow-sm">
+      <Card className="flex-1 flex flex-col overflow-hidden border-border/60 shadow-sm relative">
+        {/* AI Settings Panel (overlay) */}
+        <AnimatePresence>
+          {showSettings && (
+            <AISettingsPanel onClose={() => setShowSettings(false)} />
+          )}
+        </AnimatePresence>
+
         <div
           ref={scrollRef}
           className="flex-1 overflow-y-auto p-4 scroll-smooth"

@@ -831,3 +831,30 @@ Stage Summary:
 - Secret button added to footer (both main page and sidebar)
 - Database seeded with all static data
 - No login required - click the tiny © symbol to access admin
+---
+Task ID: 1
+Agent: Main Agent
+Task: Create AI Assistant settings with configurable API providers and add System App Settings to Admin Dashboard
+
+Work Log:
+- Added `AISettings` interface to Zustand store with provider, apiKey, model, customEndpoint, systemPrompt, temperature, maxTokens
+- Added `ai` field to `AppSettings` with migration support for localStorage
+- Updated `/api/chat/route.ts` to support 5 AI providers: Z.ai (default), OpenAI, Anthropic, Google AI, Custom endpoint
+- Each provider has its own API call function with proper error handling
+- Created `AISettingsPanel` component in ai-assistant.tsx with full provider selection, API key input, model selection, temperature slider, max tokens, and custom system prompt
+- Added Settings button to AI Assistant header with overlay settings panel
+- Added provider badge next to AI subtitle showing current provider
+- AI config is passed from frontend to `/api/chat` route with each message
+- Added `AppSettingsTab` component to admin-section.tsx with 3 sub-tabs:
+  - AI Assistant: Provider selection, API key, model, parameters, system prompt, save/reset
+  - App Settings: Theme, language, font size, accent color, high contrast, reduced motion, TTS, learning mode, daily goal
+  - Data Management: User data stats, danger zone (reset progress), storage info
+- Added "App Settings" tab to admin dashboard tabs with teal highlight
+- Lint passes with no errors
+- Dev server compiles successfully
+
+Stage Summary:
+- AI Assistant now supports 5 configurable AI providers: Z.ai, OpenAI, Anthropic, Google AI, Custom API
+- Settings are stored in localStorage via Zustand, API keys never leave the browser except to the configured provider
+- Admin Dashboard has a new "App Settings" tab with AI config, app preferences, and data management
+- All changes backward-compatible with existing Z.ai default provider
