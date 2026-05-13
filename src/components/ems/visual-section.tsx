@@ -1098,85 +1098,85 @@ const equipmentData: EquipmentItem[] = [
     color: '#6366F1',
   },
   {
+    id: 'bvm',
+    name: 'Bag-Valve-Mask (BVM / Ambu Bag)',
+    shortName: 'BVM',
+    purpose: 'A hand-held device that breathes life back into still lungs. The BVM is used to provide positive pressure ventilation to patients who are not breathing or breathing inadequately, allowing rescuers to manually push oxygen into the lungs with each squeeze of the bag. Essential in CPR, respiratory arrest, and during intubation procedures.',
+    image: '/equipment/equipment_p1_img2.png',
+    category: 'Airway',
+    color: '#3B82F6',
+  },
+  {
     id: 'aed',
     name: 'Automated External Defibrillator (AED)',
     shortName: 'AED',
-    purpose: 'When a heart stutters into chaos, the AED speaks the language of salvation. This portable electronic device analyzes heart rhythms and delivers a therapeutic shock to restore normal rhythm in cases of sudden cardiac arrest — the difference between life and death measured in minutes.',
-    image: '/equipment/equipment_p1_img2.png',
+    purpose: 'When a heart stutters into chaos, the AED speaks the language of salvation. This portable electronic device analyzes heart rhythms and delivers a therapeutic shock to restore normal rhythm in cases of sudden cardiac arrest — the difference between life and death measured in minutes. Every minute without defibrillation decreases survival by 7-10%.',
+    image: '/equipment/equipment_p1_img3.png',
     category: 'Cardiac',
     color: '#EF4444',
   },
   {
-    id: 'bvm',
-    name: 'Bag-Valve-Mask (BVM / Ambu Bag)',
-    shortName: 'BVM',
-    purpose: 'A hand-held device that breathes life back into still lungs. The BVM is used to provide positive pressure ventilation to patients who are not breathing or breathing inadequately, allowing rescuers to manually push oxygen into the lungs with each squeeze of the bag.',
-    image: '/equipment/equipment_p1_img3.png',
+    id: 'c-collar',
+    name: 'Cervical Collar (C-Collar)',
+    shortName: 'C-Collar',
+    purpose: 'Wrapping the neck in cautious embrace, the cervical collar cradles the cervical spine in protective stillness. Applied to patients with potential neck injuries to prevent flexion, extension, and rotation of the head, it is often the first immobilization device placed on a trauma patient. Must be properly sized for effectiveness.',
+    image: '/equipment/equipment_p2_img1.png',
+    category: 'Immobilization',
+    color: '#EC4899',
+  },
+  {
+    id: 'spine-board',
+    name: 'Spine Board (Backboard)',
+    shortName: 'Backboard',
+    purpose: 'A rigid slab of protection that transforms chaos into stillness. Used to immobilize patients with suspected spinal injuries during extrication and transport, the spine board prevents further damage to the spinal cord by keeping the entire vertebral column aligned and motionless. Used with straps and head immobilizers.',
+    image: '/equipment/equipment_p2_img2.png',
+    category: 'Immobilization',
+    color: '#F59E0B',
+  },
+  {
+    id: 'suction-unit',
+    name: 'Portable Suction Unit',
+    shortName: 'Suction',
+    purpose: 'When airways fill with blood, vomit, or secretions, the suction unit stands as the guardian of every breath. This device creates negative pressure to quickly clear a patient\'s airway of obstructive fluids and materials, ensuring the path for oxygen remains open and unobstructed. Critical before and during intubation.',
+    image: '/equipment/equipment_p2_img3.png',
     category: 'Airway',
-    color: '#3B82F6',
+    color: '#8B5CF6',
+  },
+  {
+    id: 'pulse-oximeter',
+    name: 'Pulse Oximeter',
+    shortName: 'Pulse Ox',
+    purpose: 'A silent sentinel that clips onto a fingertip and reads the body\'s oxygen story through light. This non-invasive device measures oxygen saturation (SpO₂) and pulse rate in real time, providing critical data that guides oxygen therapy and respiratory treatment decisions. Normal SpO₂ is 95-100%.',
+    image: '/equipment/equipment_p2_img4.png',
+    category: 'Monitoring',
+    color: '#10B981',
   },
   {
     id: 'oxygen-tank',
     name: 'Oxygen Tank with Regulator',
     shortName: 'O₂ Tank',
     purpose: 'The invisible elixir of survival — compressed oxygen stored in portable cylinders, delivered through a regulator that controls flow rate. Essential for treating hypoxia, respiratory distress, carbon monoxide poisoning, and virtually any condition where the body craves more oxygen than the air alone can provide.',
-    image: '/equipment/equipment_p2_img1.png',
+    image: '/equipment/equipment_p2_img5.png',
     category: 'Respiratory',
     color: '#06B6D4',
   },
   {
-    id: 'suction-unit',
-    name: 'Portable Suction Unit',
-    shortName: 'Suction',
-    purpose: 'When airways fill with blood, vomit, or secretions, the suction unit stands as the guardian of every breath. This device creates negative pressure to quickly clear a patient\'s airway of obstructive fluids and materials, ensuring the path for oxygen remains open and unobstructed.',
-    image: '/equipment/equipment_p2_img2.png',
-    category: 'Airway',
-    color: '#8B5CF6',
-  },
-  {
-    id: 'spine-board',
-    name: 'Spine Board (Backboard)',
-    shortName: 'Backboard',
-    purpose: 'A rigid slab of protection that transforms chaos into stillness. Used to immobilize patients with suspected spinal injuries during extrication and transport, the spine board prevents further damage to the spinal cord by keeping the entire vertebral column aligned and motionless.',
-    image: '/equipment/equipment_p2_img3.png',
-    category: 'Immobilization',
-    color: '#F59E0B',
-  },
-  {
-    id: 'c-collar',
-    name: 'Cervical Collar (C-Collar)',
-    shortName: 'C-Collar',
-    purpose: 'Wrapping the neck in cautious embrace, the cervical collar cradles the cervical spine in protective stillness. Applied to patients with potential neck injuries to prevent flexion, extension, and rotation of the head, it is often the first immobilization device placed on a trauma patient.',
-    image: '/equipment/equipment_p2_img4.png',
-    category: 'Immobilization',
-    color: '#EC4899',
-  },
-  {
-    id: 'pulse-oximeter',
-    name: 'Pulse Oximeter',
-    shortName: 'Pulse Ox',
-    purpose: 'A silent sentinel that clips onto a fingertip and reads the body\'s oxygen story through light. This non-invasive device measures oxygen saturation (SpO₂) and pulse rate in real time, providing critical data that guides oxygen therapy and respiratory treatment decisions.',
-    image: '/equipment/equipment_p2_img5.png',
-    category: 'Monitoring',
-    color: '#10B981',
-  },
-  {
-    id: 'blood-pressure-cuff',
-    name: 'Sphygmomanometer (Blood Pressure Cuff)',
-    shortName: 'BP Cuff',
-    purpose: 'The classic instrument that reads the pressure of life surging through arteries. Used to measure systolic and diastolic blood pressure, it helps paramedics assess cardiovascular stability, detect shock, and monitor the hemodynamic status of patients across every type of emergency.',
+    id: 'cardiac-monitor',
+    name: 'Patient / Cardiac Monitor',
+    shortName: 'Cardiac Monitor',
+    purpose: 'A window into the electrical symphony of the heart and the body\'s vital signs. The portable patient monitor displays real-time ECG rhythms, heart rate, SpO₂, blood pressure, and other parameters — enabling paramedics to identify life-threatening conditions like myocardial infarction and arrhythmias en route to the hospital.',
     image: '/equipment/equipment_p3_img1.png',
     category: 'Monitoring',
     color: '#14B8A6',
   },
   {
-    id: 'ecg-monitor',
-    name: 'ECG / Cardiac Monitor',
-    shortName: 'ECG',
-    purpose: 'A window into the electrical symphony of the heart. The portable ECG monitor displays real-time cardiac rhythms, detects arrhythmias, ST-segment changes, and heart rate trends — enabling paramedics to identify life-threatening conditions like myocardial infarction en route to the hospital.',
+    id: 'ventilator',
+    name: 'Portable Mechanical Ventilator',
+    shortName: 'Ventilator',
+    purpose: 'When the lungs cannot breathe on their own, the ventilator takes over. This portable device provides controlled positive-pressure ventilation to patients who are unable to breathe adequately on their own — delivering precise tidal volumes, respiratory rates, and oxygen concentrations during emergency transport.',
     image: '/equipment/equipment_p3_img2.png',
-    category: 'Cardiac',
-    color: '#EF4444',
+    category: 'Respiratory',
+    color: '#0891B2',
   },
   {
     id: 'iv-set',
@@ -1188,28 +1188,28 @@ const equipmentData: EquipmentItem[] = [
     color: '#6366F1',
   },
   {
-    id: 'trauma-kit',
-    name: 'Trauma First Aid Kit',
-    shortName: 'Trauma Kit',
-    purpose: 'The battlefield surgeon\'s descendant, packed into a rugged bag. Contains bandages, gauze, hemostatic agents, tourniquets, airway adjuncts, splints, medications, and other supplies needed to control bleeding, dress wounds, and stabilize injuries in the field before hospital arrival.',
+    id: 'blood-pressure-cuff',
+    name: 'Sphygmomanometer (Blood Pressure Cuff)',
+    shortName: 'BP Cuff',
+    purpose: 'The classic instrument that reads the pressure of life surging through arteries. Used to measure systolic and diastolic blood pressure, it helps paramedics assess cardiovascular stability, detect shock, and monitor the hemodynamic status of patients across every type of emergency. Available in manual (aneroid) and digital versions.',
     image: '/equipment/equipment_p3_img4.png',
-    category: 'Trauma',
-    color: '#DC2626',
+    category: 'Monitoring',
+    color: '#EF4444',
   },
   {
-    id: 'nebulizer',
-    name: 'Nebulizer',
-    shortName: 'Nebulizer',
-    purpose: 'Transforming liquid medication into a fine mist that drifts deep into the lungs. The nebulizer is used to administer bronchodilators and anti-inflammatory medications to patients experiencing asthma attacks, COPD exacerbations, and other forms of acute respiratory distress.',
+    id: 'ems-backpack',
+    name: 'EMS First Responder Backpack',
+    shortName: 'EMS Pack',
+    purpose: 'The mobile command center for prehospital care — a rugged, organized backpack carrying medications, airway adjuncts, bandages, splints, diagnostic tools, and emergency supplies. Designed for rapid deployment at the scene, it allows medics to bring critical equipment to the patient\'s side in any terrain or situation.',
     image: '/equipment/equipment_p3_img5.png',
-    category: 'Respiratory',
-    color: '#0891B2',
+    category: 'Transport',
+    color: '#DC2626',
   },
   {
     id: 'glucometer',
     name: 'Glucometer (Blood Glucose Meter)',
     shortName: 'Glucometer',
-    purpose: 'A single drop of blood reveals the metabolic truth within. This handheld device measures blood glucose levels rapidly, helping paramedics identify and treat hypoglycemia and hyperglycemia — conditions that can mimic stroke, seizures, or altered mental status.',
+    purpose: 'A single drop of blood reveals the metabolic truth within. This handheld device measures blood glucose levels rapidly, helping paramedics identify and treat hypoglycemia and hyperglycemia — conditions that can mimic stroke, seizures, or altered mental status. Normal range: 70-140 mg/dL.',
     image: '/equipment/equipment_p4_img1.png',
     category: 'Diagnostics',
     color: '#F97316',
@@ -1225,7 +1225,7 @@ const equipmentData: EquipmentItem[] = [
   },
 ]
 
-const equipmentCategories = ['All', 'Airway', 'Cardiac', 'Circulatory', 'Diagnostics', 'Immobilization', 'Monitoring', 'Respiratory', 'Transport', 'Trauma']
+const equipmentCategories = ['All', 'Airway', 'Cardiac', 'Circulatory', 'Diagnostics', 'Immobilization', 'Monitoring', 'Respiratory', 'Transport']
 
 function EquipmentGallery() {
   const [selectedItem, setSelectedItem] = useState<EquipmentItem | null>(null)
@@ -1279,7 +1279,7 @@ function EquipmentGallery() {
       </div>
 
       {/* Gallery Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 max-w-full min-w-0">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 max-w-full min-w-0">
         {filteredItems.map((item, idx) => (
           <Card
             key={item.id}
@@ -1293,35 +1293,35 @@ function EquipmentGallery() {
             <CardContent className="p-0">
               {/* Image container */}
               <div
-                className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-muted/40 to-muted/10 flex items-center justify-center p-1.5 sm:p-2 min-w-0"
+                className="relative aspect-square overflow-hidden bg-gradient-to-br from-muted/40 to-muted/10 flex items-center justify-center p-2 sm:p-3 min-w-0"
                 style={{
-                  background: `linear-gradient(135deg, ${item.color}08, ${item.color}03)`
+                  background: `linear-gradient(135deg, ${item.color}0A, ${item.color}04)`
                 }}
               >
                 <img
                   src={item.image}
                   alt={item.name}
                   loading="lazy"
-                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 max-w-full max-h-full"
+                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110 max-w-full max-h-full drop-shadow-sm"
                 />
                 {/* Category badge */}
                 <div
-                  className="absolute top-1 right-1 px-1.5 py-0.5 rounded-full text-[8px] font-semibold text-white shadow-sm"
-                  style={{ backgroundColor: item.color }}
+                  className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full text-[9px] font-semibold text-white shadow-sm backdrop-blur-sm"
+                  style={{ backgroundColor: `${item.color}CC` }}
                 >
                   {item.category}
                 </div>
               </div>
               {/* Text content */}
-              <div className="p-3 space-y-1">
+              <div className="p-2.5 space-y-1">
                 <div className="flex items-start gap-1.5">
                   <div
-                    className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0"
-                    style={{ backgroundColor: item.color }}
+                    className="w-2 h-2 rounded-full mt-1 flex-shrink-0 ring-1 ring-inset"
+                    style={{ backgroundColor: item.color, '--tw-ring-color': `${item.color}40` } as React.CSSProperties}
                   />
                   <h4 className="text-xs sm:text-sm font-semibold leading-tight line-clamp-2 break-words">{item.name}</h4>
                 </div>
-                <p className="text-[10px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-2 break-words">
+                <p className="text-[10px] text-muted-foreground leading-relaxed line-clamp-2 break-words">
                   {item.purpose}
                 </p>
               </div>
@@ -1346,14 +1346,14 @@ function EquipmentGallery() {
         <Card className="border-primary/20 overflow-hidden animate-in fade-in-0 slide-in-from-bottom-3 duration-300">
           {/* Color header bar */}
           <div
-            className="h-1.5"
+            className="h-2"
             style={{ background: `linear-gradient(90deg, ${selectedItem.color}, ${selectedItem.color}88)` }}
           />
           <CardContent className="p-4 sm:p-6">
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
-              {/* Equipment image */}
+              {/* Equipment image — larger */}
               <div
-                className="w-full max-w-xs aspect-[4/3] sm:w-40 sm:h-40 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-muted/30 to-muted/10 flex items-center justify-center p-2 sm:p-3 border border-border/30"
+                className="w-full sm:w-52 sm:h-52 aspect-square rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center p-3 sm:p-4 border border-border/30"
                 style={{
                   background: `linear-gradient(135deg, ${selectedItem.color}10, ${selectedItem.color}05)`
                 }}
@@ -1362,21 +1362,21 @@ function EquipmentGallery() {
                   src={selectedItem.image}
                   alt={selectedItem.name}
                   loading="lazy"
-                  className="w-full h-full object-contain max-w-full"
+                  className="w-full h-full object-contain max-w-full drop-shadow-md"
                 />
               </div>
               {/* Details */}
               <div className="flex-1 min-w-0">
-                <div className="flex items-start justify-between gap-2 mb-2">
+                <div className="flex items-start justify-between gap-2 mb-3">
                   <div>
-                    <div className="flex items-center gap-2 mb-1">
+                    <div className="flex items-center gap-2 mb-1.5">
                       <div
-                        className="w-3 h-3 rounded-full flex-shrink-0"
-                        style={{ backgroundColor: selectedItem.color }}
+                        className="w-3 h-3 rounded-full flex-shrink-0 ring-2 ring-offset-1 ring-offset-background"
+                        style={{ backgroundColor: selectedItem.color, '--tw-ring-color': `${selectedItem.color}40` } as React.CSSProperties}
                       />
                       <Badge
                         variant="secondary"
-                        className="text-[10px] px-2 py-0"
+                        className="text-[10px] px-2.5 py-0.5 font-semibold"
                         style={{
                           backgroundColor: `${selectedItem.color}15`,
                           color: selectedItem.color,
@@ -1387,23 +1387,24 @@ function EquipmentGallery() {
                       </Badge>
                     </div>
                     <h3 className="font-bold text-base sm:text-lg leading-tight break-words">{selectedItem.name}</h3>
+                    <p className="text-xs text-muted-foreground mt-0.5">{selectedItem.shortName}</p>
                   </div>
                   <button
-                    className="p-1 rounded-md hover:bg-muted/50 transition-colors"
+                    className="p-1.5 rounded-lg hover:bg-muted/50 transition-colors"
                     onClick={() => setSelectedItem(null)}
                   >
                     <XCircle className="w-5 h-5 text-muted-foreground" />
                   </button>
                 </div>
                 <div
-                  className="p-3 rounded-xl border mt-2"
+                  className="p-3.5 rounded-xl border mt-1"
                   style={{
                     backgroundColor: `${selectedItem.color}06`,
                     borderColor: `${selectedItem.color}20`,
                   }}
                 >
-                  <div className="flex items-center gap-1.5 mb-1.5">
-                    <Sparkles className="w-3 h-3" style={{ color: selectedItem.color }} />
+                  <div className="flex items-center gap-1.5 mb-2">
+                    <Sparkles className="w-3.5 h-3.5" style={{ color: selectedItem.color }} />
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: selectedItem.color }}>Purpose & Usage</p>
                   </div>
                   <p className="text-sm leading-relaxed break-words">{selectedItem.purpose}</p>
@@ -1420,7 +1421,7 @@ function EquipmentGallery() {
                   >
                     <ChevronLeft className="w-3 h-3" /> Previous
                   </button>
-                  <span className="text-[10px] text-muted-foreground">
+                  <span className="text-[10px] text-muted-foreground font-medium tabular-nums">
                     {equipmentData.findIndex(e => e.id === selectedItem.id) + 1} / {equipmentData.length}
                   </span>
                   <button
