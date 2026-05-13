@@ -113,21 +113,21 @@ export default function HomePage() {
             {/* Footer — sticks to bottom when content is short, scrolls with content when long */}
             <footer className="px-4 md:px-6 py-3 border-t border-border bg-card text-center" role="contentinfo">
               <div className="flex items-center justify-center gap-3">
-                <p className="text-xs text-muted-foreground">
-                  <FooterText />
-                </p>
-                <span className="text-border">|</span>
-                <LastSyncDisplay />
-                {/* Secret admin button — triple-click the copyright symbol */}
+                {/* Secret admin button — the copyright symbol before PIO DURAN */}
                 <button
                   onClick={() => useAppStore.getState().setActiveSection('admin')}
-                  className="text-[8px] text-muted-foreground/30 hover:text-muted-foreground/60 transition-colors ml-2 cursor-default select-none"
+                  className="text-xs text-muted-foreground hover:text-muted-foreground/80 transition-colors cursor-default select-none"
                   aria-hidden="true"
                   tabIndex={-1}
                   title=""
                 >
                   ©
                 </button>
+                <p className="text-xs text-muted-foreground">
+                  <FooterText />
+                </p>
+                <span className="text-border">|</span>
+                <LastSyncDisplay />
               </div>
             </footer>
           </div>
