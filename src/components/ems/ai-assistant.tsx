@@ -93,7 +93,7 @@ const AI_PROVIDERS = [
   },
 ]
 
-const DEFAULT_SYSTEM_PROMPT = `You are EMS Mentor AI, an expert study assistant for the PIO DURAN EMS NCII (Emergency Medical Service National Certificate II) TESDA certification program in the Philippines.
+const DEFAULT_SYSTEM_PROMPT = `You are MANNY COLLINS, an expert study assistant for the PIO DURAN EMS NCII (Emergency Medical Service National Certificate II) TESDA certification program in the Philippines.
 
 Your role:
 - Help students prepare for the TESDA EMS NCII competency assessment
@@ -470,7 +470,7 @@ function AISettingsPanel({ onClose }: { onClose: () => void }) {
             className="text-xs font-mono resize-y"
           />
           <p className="text-[10px] text-muted-foreground">
-            Leave empty to use the default EMS Mentor system prompt.
+            Leave empty to use the default MANNY COLLINS system prompt.
           </p>
         </div>
 
@@ -756,8 +756,8 @@ export function AIAssistantSection() {
                   <div className="flex-1 bg-muted/50 rounded-xl rounded-tl-sm p-4 max-w-[85%]">
                     <p className="text-sm leading-relaxed">
                       {isFil
-                        ? 'Kamusta! 👋 Ako ang iyong EMS Mentor AI. Handa kitang tulungan sa pag-aaral para sa TESDA EMS NCII certification. Magtanong ka lang tungkol sa anumang paksa sa EMS — mula sa CPR hanggang sa patient assessment, legal na aspeto, at higit pa!'
-                        : 'Hello! 👋 I\'m your EMS Mentor AI. I\'m here to help you study for the TESDA EMS NCII certification. Ask me anything about EMS topics — from CPR to patient assessment, legal aspects, and more!'}
+                        ? 'Kamusta! 👋 Ako si MANNY COLLINS — tanong mo, sagot ko! Handa kitang tulungan sa pag-aaral para sa TESDA EMS NCII certification. Magtanong ka lang tungkol sa anumang paksa sa EMS — mula sa CPR hanggang sa patient assessment, legal na aspeto, at higit pa!'
+                        : 'Hello! 👋 I\'m MANNY COLLINS — tanong mo, sagot ko! I\'m here to help you study for the TESDA EMS NCII certification. Ask me anything about EMS topics — from CPR to patient assessment, legal aspects, and more!'}
                     </p>
                     <p className="text-xs text-muted-foreground mt-2">
                       {isFil
@@ -1045,8 +1045,8 @@ export function FloatingChatButton() {
                   <Brain className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold">EMS Mentor AI</p>
-                  <p className="text-[10px] text-muted-foreground">Study Assistant</p>
+                  <p className="text-sm font-semibold">MANNY COLLINS</p>
+                  <p className="text-[10px] text-muted-foreground">Tanong Mo, Sagot Ko</p>
                 </div>
               </div>
               <div className="flex items-center gap-1">

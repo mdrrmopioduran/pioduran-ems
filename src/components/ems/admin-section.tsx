@@ -1485,13 +1485,13 @@ function AppSettingsTab() {
               <Textarea
                 value={localAI.systemPrompt}
                 onChange={(e) => setLocalAI({ ...localAI, systemPrompt: e.target.value })}
-                placeholder="Leave empty to use the default EMS Mentor AI system prompt..."
+                placeholder="Leave empty to use the default MANNY COLLINS system prompt..."
                 rows={8}
                 className="text-xs font-mono resize-y"
               />
               <p className="text-[10px] text-muted-foreground flex items-center gap-1">
                 <Info className="w-3 h-3" />
-                Custom system prompt. If empty, the default EMS Mentor AI prompt will be used.
+                Custom system prompt. If empty, the default MANNY COLLINS prompt will be used.
               </p>
             </CardContent>
           </Card>

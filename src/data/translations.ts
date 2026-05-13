@@ -329,7 +329,7 @@ export const translations: Record<TranslationKey, { en: string; fil: string }> =
   // ─── AI Assistant ────────────────────────────────────────
   'ai.title': { en: 'AI Study Assistant', fil: 'AI na Katulong sa Pag-aaral' },
   'ai.subtitle': { en: 'Your EMS NCII AI mentor — ask anything!', fil: 'Ang iyong EMS NCII AI mentor — magtanong ng anuman!' },
-  'ai.welcome': { en: 'Hello! I\'m your EMS Mentor AI. Ask me anything about EMS NCII topics!', fil: 'Kamusta! Ako ang iyong EMS Mentor AI. Magtanong ng anuman tungkol sa EMS NCII!' },
+  'ai.welcome': { en: 'Hello! I\'m MANNY COLLINS — tanong mo, sagot ko! Ask me anything about EMS NCII topics!', fil: 'Kamusta! Ako si MANNY COLLINS — tanong mo, sagot ko! Magtanong ng anuman tungkol sa EMS NCII!' },
   'ai.placeholder': { en: 'Ask about EMS... (Enter to send)', fil: 'Magtanong tungkol sa EMS... (Enter para ipadala)' },
   'ai.thinking': { en: 'Thinking...', fil: 'Nag-iisip...' },
   'ai.clear': { en: 'Clear Chat', fil: 'Burahin ang Chat' },
