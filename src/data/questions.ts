@@ -353,8 +353,8 @@ export const questions: Question[] = [
           "To assign equipment to team members"
     ],
     correctAnswer: 1,
-    explanation: "Equipment inspection ensures that all life support devices are functioning properly and ready for immediate use in emergency situations.",
-    category: "BLS/CPR",
+    explanation: "Equipment inspection ensures that all life support devices are functioning properly and ready for immediate use in emergency situations. Regular checks prevent equipment failure during critical patient care moments and are typically performed at the beginning of each shift.",
+    category: "OSH",
   },
   {
     id: 27,
@@ -366,8 +366,8 @@ export const questions: Question[] = [
           "Use it anyway and hope it works"
     ],
     correctAnswer: 1,
-    explanation: "Any equipment malfunction must be documented immediately and backup equipment should be used to ensure patient care is not compromised.",
-    category: "BLS/CPR",
+    explanation: "Any equipment malfunction must be documented immediately and backup equipment should be used to ensure patient care is not compromised. The defective equipment should be tagged and removed from service until repaired or replaced.",
+    category: "OSH",
   },
   {
     id: 28,
@@ -392,8 +392,8 @@ export const questions: Question[] = [
           "In direct sunlight for visibility"
     ],
     correctAnswer: 1,
-    explanation: "Oxygen cylinders must be stored upright and secured in a rack to prevent tipping, which could damage the valve or cause the cylinder to become a projectile.",
-    category: "BLS/CPR",
+    explanation: "Oxygen cylinders must be stored upright and secured in a rack to prevent tipping, which could damage the valve or cause the cylinder to become a projectile. They should be kept away from heat sources, flammable materials, and direct sunlight, and stored with valve caps in place when not in use.",
+    category: "OSH",
   },
   {
     id: 30,
@@ -405,8 +405,8 @@ export const questions: Question[] = [
           "Measures carbon dioxide levels"
     ],
     correctAnswer: 1,
-    explanation: "A pulse oximeter non-invasively measures the oxygen saturation level in arterial blood, providing information about a patient's oxygenation status.",
-    category: "BLS/CPR",
+    explanation: "A pulse oximeter non-invasively measures the oxygen saturation (SpO2) level in arterial blood, providing real-time information about a patient's oxygenation status. Normal SpO2 is 94-100%. Readings may be inaccurate with poor perfusion, nail polish, carbon monoxide exposure, or excessive patient movement.",
+    category: "OSH",
   },
   {
     id: 31,
@@ -438,13 +438,13 @@ export const questions: Question[] = [
     id: 33,
     question: "What is the purpose of the pop-off valve on a Bag-Valve-Mask?",
     options: [
-          "To increase",
-          "To release excessive",
-          "To deliver more",
-          "To keep the mask"
+          "To increase ventilation pressure",
+          "To release excessive pressure during ventilation",
+          "To deliver more oxygen to the patient",
+          "To keep the mask sealed on the patient's face"
     ],
     correctAnswer: 1,
-    explanation: "The pop-off (pressure relief) valve vents excessive pressure to prevent lung injury during ventilation.",
+    explanation: "The pop-off (pressure relief) valve vents excessive pressure during ventilation to prevent barotrauma and lung injury, especially in pediatric patients. It typically activates at 35-45 cmH2O pressure.",
     category: "BLS/CPR",
   },
   {
@@ -457,30 +457,30 @@ export const questions: Question[] = [
           "4 Fr"
     ],
     correctAnswer: 2,
-    explanation: "A 14 Fr rigid suction catheter (Yankauer) is most appropriate for adult suctioning as it provides adequate diameter for effective removal of secretions.",
-    category: "BLS/CPR",
+    explanation: "A 14 Fr rigid suction catheter (Yankauer) is most appropriate for adult suctioning as it provides adequate diameter for effective removal of secretions. Suction should be applied for no longer than 15 seconds at a time to prevent hypoxia and mucosal damage.",
+    category: "OSH",
   },
   {
     id: 35,
     question: "What should be checked on an oxygen regulator before use?",
     options: [
-          "The color of the",
+          "The color of the cylinder",
           "The pressure gauge",
-          "The manufacturing",
+          "The manufacturing date and lot number",
           "The serial number"
     ],
     correctAnswer: 1,
-    explanation: "The pressure gauge must show adequate pressure to ensure proper oxygen delivery to the patient.",
-    category: "BLS/CPR",
+    explanation: "The pressure gauge must show adequate pressure (typically at least 500 PSI for a D cylinder) to ensure proper oxygen delivery. A full D cylinder reads approximately 2000 PSI.",
+    category: "OSH",
   },
   {
     id: 36,
     question: "What is the purpose of a non-rebreather mask?",
     options: [
-          "To deliver low-flow",
-          "To deliver high-",
-          "To deliver medication",
-          "To measure oxygen"
+          "To deliver low-flow oxygen to the patient",
+          "To deliver high-concentration oxygen to the patient",
+          "To deliver medication via nebulization",
+          "To measure oxygen concentration in the blood"
     ],
     correctAnswer: 1,
     explanation: "A non-rebreather mask with a reservoir delivers high concentrations of oxygen (up to 90-100%) to patients with respiratory distress.",
@@ -517,7 +517,7 @@ export const questions: Question[] = [
     question: "What is the minimum number of AED pads that should be carried on an ambulance?",
     options: [
           "One set",
-          "Two sets (adult and",
+          "Two sets (adult and pediatric)",
           "Five sets",
           "None required"
     ],
@@ -529,79 +529,79 @@ export const questions: Question[] = [
     id: 40,
     question: "What is the purpose of a cervical collar in the EMS setting?",
     options: [
-          "To treat neck pain",
-          "To immobilize the",
-          "To support the head",
-          "To keep the patient"
+          "To treat neck pain and muscle spasms",
+          "To immobilize the cervical spine",
+          "To support the head during transport",
+          "To keep the patient warm and comfortable"
     ],
     correctAnswer: 1,
-    explanation: "A cervical collar immobilizes the cervical spine to prevent further injury in patients with suspected spinal trauma.",
-    category: "BLS/CPR",
+    explanation: "A cervical collar immobilizes the cervical spine to prevent further injury in patients with suspected spinal trauma. It should be properly sized and applied while maintaining manual stabilization. Note: a cervical collar alone does NOT provide complete spinal immobilization — it must be used with a backboard and head immobilizer.",
+    category: "Trauma",
   },
   {
     id: 41,
     question: "What is the function of a Kendrick Extrication Device (KED)?",
     options: [
-          "To transport a",
-          "To immobilize a",
-          "To deliver oxygen",
-          "To measure vital"
+          "To transport a patient over rough terrain",
+          "To immobilize a seated patient with suspected spinal injuries",
+          "To deliver oxygen supplementation to the patient",
+          "To measure vital signs continuously"
     ],
     correctAnswer: 1,
-    explanation: "The KED is a vest-type device designed to immobilize a patient with suspected spinal injuries during extrication from vehicles.",
-    category: "BLS/CPR",
+    explanation: "The KED is a vest-type device designed to immobilize a seated patient with suspected spinal injuries during extrication from vehicles. It wraps around the torso, head, and chin, providing lateral support. It includes straps for the torso, legs, and head to maintain spinal alignment during removal.",
+    category: "Trauma",
   },
   {
     id: 42,
     question: "How often should ambulance equipment be checked?",
     options: [
           "Weekly only",
-          "At the beginning of",
+          "At the beginning of each shift",
           "Monthly only",
           "Only after each call"
     ],
     correctAnswer: 1,
-    explanation: "Equipment must be checked at the beginning of each shift to ensure it is functioning properly and available for patient care.",
-    category: "BLS/CPR",
+    explanation: "Equipment must be checked at the beginning of each shift to ensure it is functioning properly and available for patient care. Any discrepancies should be documented and corrected before the unit is placed in service.",
+    category: "OSH",
   },
   {
     id: 43,
     question: "What does the acronym 'PASS' stand for when using a fire extinguisher?",
     options: [
-          "Pull, Aim, Squeeze,",
-          "Point, Activate,",
-          "Pull, Adjust, Squeeze,",
-          "Push, Aim, Squeeze,"
+          "Pull, Aim, Squeeze, Sweep",
+          "Point, Activate, Squeeze, Sweep",
+          "Pull, Adjust, Squeeze, Sweep",
+          "Push, Aim, Squeeze, Sweep"
     ],
     correctAnswer: 0,
-    explanation: "PASS stands for Pull the pin, Aim at the base of the fire, Squeeze the lever, and Sweep from side to side.",
-    category: "BLS/CPR",
+    explanation: "PASS stands for Pull the pin, Aim at the base of the fire, Squeeze the lever, and Sweep from side to side. EMS providers should know this technique for workplace fire safety, as fire extinguishers are standard equipment on ambulances.",
+    category: "OSH",
   },
   {
     id: 44,
     question: "What is the purpose of a cervical immobilization device (CID)?",
     options: [
-          "To secure the",
-          "To prevent lateral",
-          "To elevate the",
-          "To measure cervical"
+          "To secure the patient's head to the backboard",
+          "To prevent lateral movement of the head",
+          "To elevate the patient's head for comfort",
+          "To measure cervical range of motion"
     ],
     correctAnswer: 1,
-    explanation: "A CID (head immobilizer) prevents lateral movement of the head when used with a backboard to maintain spinal alignment.",
-    category: "BLS/CPR",
+    explanation: "A CID (cervical immobilization device or head immobilizer) prevents lateral movement of the head when used with a backboard to maintain spinal alignment. It typically consists of foam blocks and straps that secure the head bilaterally and is used in combination with a cervical collar for complete spinal immobilization.",
+    category: "Trauma",
   },
   {
     id: 45,
     question: "Which equipment documentation must be maintained by EMS providers?",
     options: [
-          "Only purchase",
-          "Equipment check",
-          "Only the",
-          "No documentation is"
+          "Only purchase receipts and invoices",
+          "Equipment check logs and maintenance records",
+          "Only the patient's name and address",
+          "No documentation is required"
     ],
     correctAnswer: 1,
-    explanation: "EMS providers must maintain equipment check documentation to ensure all equipment is functioning properly and meets regulatory standards.",
-    category: "BLS/CPR",
+    explanation: "EMS providers must maintain equipment check logs and maintenance records to ensure all equipment is functioning properly and meets regulatory standards. This documentation serves as legal proof of compliance and helps track equipment lifecycle and replacement schedules.",
+    category: "OSH",
   },
   {
     id: 46,
@@ -717,7 +717,7 @@ export const questions: Question[] = [
           "Pale, cool, clammy skin"
     ],
     correctAnswer: 1,
-    explanation: "Hypotension is a late sign of hemorrhagic shock. The body compensates initially with tachycardia and vasoconstriction, maintaining blood pressure until significant blood volume is lost.",
+    explanation: "Hypotension is a late sign of hemorrhagic shock, typically indicating 30-40% or greater blood volume loss. The body compensates initially with tachycardia and vasoconstriction, maintaining blood pressure until significant blood volume is lost. Early signs include anxiety, tachycardia, and pale cool skin; late signs include hypotension, altered mental status, and weak pulses.",
     category: "Trauma",
   },
   {
@@ -809,7 +809,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The rescuer kneels behind the patient's head to maintain proper alignment and leverage for effective chest compressions during CPR.",
-    category: "Trauma",
+    category: "BLS/CPR",
   },
   {
     id: 62,
@@ -899,8 +899,8 @@ export const questions: Question[] = [
           "Lift with arms only"
     ],
     correctAnswer: 1,
-    explanation: "Proper body mechanics require keeping the back straight and bending at the knees to distribute weight evenly and prevent musculoskeletal injuries.",
-    category: "Trauma",
+    explanation: "Proper body mechanics require keeping the back straight and bending at the knees to distribute weight evenly and prevent musculoskeletal injuries. Keep the load close to the body, use leg muscles for lifting, avoid twisting while lifting, and communicate with team members before moving.",
+    category: "OSH",
   },
   {
     id: 69,
@@ -912,8 +912,8 @@ export const questions: Question[] = [
           "To reduce weight"
     ],
     correctAnswer: 1,
-    explanation: "The power grip involves gripping the equipment with the palm and fingers wrapped around it, maximizing grip strength and control while reducing fatigue.",
-    category: "Trauma",
+    explanation: "The power grip involves gripping the stretcher or equipment with all fingers wrapped around the handle, palm facing down, maximizing grip strength and control while reducing fatigue. This is safer than the pinch grip, which uses only the thumb and fingers and is more prone to slipping.",
+    category: "OSH",
   },
   {
     id: 70,
@@ -1255,15 +1255,15 @@ export const questions: Question[] = [
   },
   {
     id: 96,
-    question: "What information must be included in the patient care report (PCR)?",
+    question: "What is the primary purpose of the patient care report (PCR)?",
     options: [
-          "Only the patient's personal information",
-          "Patient assessment, treatment provided, vital signs, and all communications",
-          "Only the vital signs",
-          "Only the transport destination and time"
+          "To serve as a billing document for insurance companies",
+          "To provide a legal and medical record of the patient encounter and care provided",
+          "To track ambulance response times only",
+          "To replace verbal handoff communication"
     ],
     correctAnswer: 1,
-    explanation: "A PCR must comprehensively document patient assessment findings, interventions, vital signs, patient response, and all relevant communications.",
+    explanation: "The primary purpose of the PCR is to provide a comprehensive legal and medical record of the patient encounter, including assessment findings, interventions, patient response, and communications. It serves as a critical document for continuity of care, legal protection, and quality improvement.",
     category: "AMATS",
   },
   {
@@ -1302,8 +1302,8 @@ export const questions: Question[] = [
           "HIPAA does not apply to EMS providers"
     ],
     correctAnswer: 1,
-    explanation: "HIPAA requires that only the minimum necessary information be disclosed to ensure patient privacy while allowing for appropriate care.",
-    category: "AMATS",
+    explanation: "HIPAA (Health Insurance Portability and Accountability Act) requires that only the minimum necessary information be disclosed to ensure patient privacy while allowing for appropriate care. Violations can result in significant fines and legal penalties. EMS providers must protect patient information during verbal reports, written documentation, and radio communications.",
+    category: "Legal/Ethical",
   },
   {
     id: 100,
@@ -1393,8 +1393,8 @@ export const questions: Question[] = [
           "Airway, Voice, Pulse, Unresponsive"
     ],
     correctAnswer: 1,
-    explanation: "AVPU is a simplified mental status assessment scale used in emergency medicine to quickly determine a patient's level of consciousness.",
-    category: "AMATS",
+    explanation: "AVPU is a simplified mental status assessment scale used in emergency medicine to quickly determine a patient's level of consciousness. Alert = patient is awake and responsive; Verbal = responds to voice; Pain = responds only to painful stimuli; Unresponsive = no response to any stimulus. A patient at 'P' or 'U' requires immediate airway management.",
+    category: "Patient Assessment",
   },
   {
     id: 107,
@@ -1459,7 +1459,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 2,
     explanation: "Red-tagged patients have life-threatening injuries that require immediate intervention to survive, making them the highest priority in triage.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 112,
@@ -1472,7 +1472,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Hazard assessment identifies risks such as traffic hazards, structural instability, or hazardous materials that could endanger providers or patients.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 113,
@@ -1485,7 +1485,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "ICS stands for Incident Command System, a standardized management system used to manage emergency response operations.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 114,
@@ -1498,7 +1498,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The first step in START triage is to assess all patients for ambulation, as walking patients are typically categorized as minor injuries.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 115,
@@ -1510,8 +1510,8 @@ export const questions: Question[] = [
           "Exactly 16 breaths per minute"
     ],
     correctAnswer: 1,
-    explanation: "In START triage, a respiratory rate less than 10 breaths per minute indicates respiratory distress and requires immediate intervention.",
-    category: "Patient Assessment",
+    explanation: "In START triage, a respiratory rate greater than 30 breaths per minute indicates respiratory distress and qualifies the patient for an immediate (red tag) priority. Patients with RR > 30 need urgent intervention.",
+    category: "AMATS",
   },
   {
     id: 116,
@@ -1524,7 +1524,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 2,
     explanation: "Green tags are assigned to walking wounded patients with minor injuries who can wait for treatment or transport.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 117,
@@ -1537,7 +1537,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "A black tag indicates the patient is deceased or has unsurvivable injuries and should not receive immediate treatment resources.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 118,
@@ -1550,7 +1550,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "A command post centralizes incident management, ensuring coordinated communication and efficient resource allocation during emergencies.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 119,
@@ -1563,7 +1563,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The triage officer rapidly assesses each patient to determine the priority of care and appropriate resource allocation during mass casualty incidents.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 120,
@@ -1576,7 +1576,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Scene control involves managing who enters and exits the emergency scene to ensure safety for providers, patients, and bystanders.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 121,
@@ -1589,7 +1589,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The warm zone is the contamination control area where decontamination occurs. It is between the hot zone and cold zone, allowing for safe transition of personnel and equipment.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 122,
@@ -1602,7 +1602,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The cold zone is the safe area free from contamination where personnel can operate without specialized protective equipment. It is the command and support area for the incident.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 123,
@@ -1615,7 +1615,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The hot zone is the contaminated area where the hazardous material is present. Entry requires specialized protective equipment and is restricted to essential personnel only.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 124,
@@ -1628,7 +1628,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Entry into the hot zone requires appropriate training and proper personal protective equipment. EMS providers must be properly certified and equipped before entering hazardous areas.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 125,
@@ -1641,7 +1641,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Scene size-up rapidly identifies hazards, ensures scene safety, and determines resource needs before patient care begins. This assessment guides the entire emergency response process.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 126,
@@ -1654,7 +1654,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "MCI triage prioritizes treating the greatest good for the greatest number, focusing on patients who will benefit most from immediate care to maximize survival rates.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 127,
@@ -1667,7 +1667,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The staging area holds arriving units and resources in an organized manner, preventing chaos and ensuring resources are deployed efficiently as needed.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 128,
@@ -1680,7 +1680,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "The staging area holds arriving units and resources in an organized manner until the incident commander assigns them to specific tasks or sectors.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 129,
@@ -1693,7 +1693,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Similar to START, JumpSTART begins by assessing if the child can walk or follow simple commands, which quickly identifies patients who need immediate care.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 130,
@@ -1706,7 +1706,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "An IAP documents the incident objectives, strategies, and tactics, providing a clear framework for all responders to follow during the incident.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 131,
@@ -1719,7 +1719,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Minimum PPE at a crash scene includes gloves, eye protection, and a face mask to protect against bloodborne pathogens and other potential hazards.",
-    category: "Patient Assessment",
+    category: "OSH",
   },
   {
     id: 132,
@@ -1732,7 +1732,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "If a secondary hazard is discovered, EMS providers should immediately evacuate the area and notify the incident commander to ensure everyone's safety.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 133,
@@ -1745,7 +1745,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Size-up is a rapid visual assessment that identifies hazards, determines the nature of the emergency, and estimates resources needed before approaching patients.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 134,
@@ -1758,7 +1758,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "Law enforcement provides scene safety, controls crowds, and manages traffic, creating a secure environment for EMS personnel to provide care.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 135,
@@ -1771,7 +1771,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: "This principle guides MCI triage decisions, ensuring limited resources are used to save the greatest number of lives during large-scale emergencies.",
-    category: "Patient Assessment",
+    category: "AMATS",
   },
   {
     id: 136,
@@ -2102,7 +2102,7 @@ export const questions: Question[] = [
     id: 161,
     question: "What is an oropharyngeal airway (OPA) used for?",
     options: [
-          "To deliver oxygen",
+          "To deliver oxygen supplementation to the patient",
           "To maintain airway patency in unconscious patients",
           "To suction secretions",
           "To measure oxygen saturation"
@@ -2945,28 +2945,28 @@ export const questions: Question[] = [
   },
   {
     id: 226,
-    question: "What is the correct first aid for a choking adult who",
+    question: "What is the correct first aid for a choking adult who is conscious?",
     options: [
-          "Give water",
-          "Perform abdominal",
-          "Slap the back while",
-          "Wait for the object to"
+          "Give water to help swallow the object",
+          "Perform abdominal thrusts (Heimlich maneuver)",
+          "Slap the back while the patient bends forward",
+          "Wait for the object to dislodge on its own"
     ],
     correctAnswer: 1,
-    explanation: "Abdominal thrusts (Heimlich maneuver)",
+    explanation: "Abdominal thrusts (Heimlich maneuver) are the standard treatment for a conscious choking adult. The thrusts create upward pressure on the diaphragm, forcing air from the lungs to expel the obstructing object.",
     category: "First Aid",
   },
   {
     id: 227,
-    question: "What is the correct first aid for a suspected",
+    question: "What is the correct first aid for a suspected fracture?",
     options: [
-          "Attempt to realign the",
-          "Immobilize the injured",
-          "Apply a tight bandage",
-          "Massage the area"
+          "Attempt to realign the bone manually",
+          "Immobilize the injured area with a splint",
+          "Apply a tight bandage above the injury",
+          "Massage the area to reduce swelling"
     ],
     correctAnswer: 1,
-    explanation: "Suspected fractures should be",
+    explanation: "Suspected fractures should be immobilized with a splint without attempting to realign the bone. Improper manipulation can cause further damage to surrounding tissues, nerves, and blood vessels.",
     category: "First Aid",
   },
   {
@@ -2974,38 +2974,38 @@ export const questions: Question[] = [
     question: "What is the correct management for a snake bite?",
     options: [
           "Apply a tourniquet",
-          "Keep the patient calm",
+          "Keep the patient calm and still",
           "Suck out the venom",
-          "Apply ice directly to"
+          "Apply ice directly to the bite area"
     ],
     correctAnswer: 1,
-    explanation: "Keep the patient calm and still to slow",
+    explanation: "Keep the patient calm and still to slow the spread of venom through the lymphatic system. Remove jewelry near the bite, keep the affected area at or below heart level, and seek immediate medical attention. Do not apply tourniquets, cut the wound, or apply ice.",
     category: "First Aid",
   },
   {
     id: 229,
     question: "What is the RICE method for treating sprains?",
     options: [
-          "Rest, Ice,",
-          "Rest, Immobilize,",
-          "Run, Ice, Carry,",
-          "Rest, Inspect,"
+          "Rest, Ice, Compression, Elevation",
+          "Rest, Immobilize, Carry, Exercise",
+          "Run, Ice, Carry, Elevate",
+          "Rest, Inspect, Carry, Elevate"
     ],
     correctAnswer: 0,
-    explanation: "RICE stands for Rest, Ice, Compression,",
+    explanation: "RICE stands for Rest, Ice, Compression, and Elevation — the standard first-aid treatment for soft tissue injuries like sprains and strains. Rest prevents further injury, ice reduces swelling (20 min on/20 min off), compression limits edema, and elevation reduces blood flow to the area.",
     category: "First Aid",
   },
   {
     id: 230,
-    question: "What is the correct management for an impaled",
+    question: "What is the correct management for an impaled object?",
     options: [
-          "Remove the object",
-          "Stabilize the object in",
-          "Push the object",
+          "Remove the object immediately",
+          "Stabilize the object in place",
+          "Push the object through the wound",
           "Cut the object short"
     ],
     correctAnswer: 1,
-    explanation: "Impaled objects should be stabilized in",
+    explanation: "Impaled objects should be stabilized in place and never removed in the field, as removal could worsen bleeding and cause further tissue damage. Secure the object with bulky dressings and transport the patient immediately.",
     category: "First Aid",
   },
   {
@@ -3013,12 +3013,12 @@ export const questions: Question[] = [
     question: "What is the correct first aid for a seizure?",
     options: [
           "Restrain the patient",
-          "Protect the patient",
+          "Protect the patient from injury",
           "Hold the patient down",
-          "Pour water on the"
+          "Pour water on the patient's face"
     ],
     correctAnswer: 1,
-    explanation: "During a seizure, protect the patient from",
+    explanation: "During a seizure, protect the patient from injury by moving dangerous objects away and cushioning the head. Never restrain the patient, put anything in their mouth, or pour water on their face. Place them in the recovery position once the seizure stops.",
     category: "First Aid",
   },
   {
@@ -3026,38 +3026,38 @@ export const questions: Question[] = [
     question: "What is the correct first aid for a dog bite?",
     options: [
           "Apply a tourniquet",
-          "Wash the wound with",
+          "Wash the wound with soap and water",
           "Ignore the bite",
-          "Apply butter to the"
+          "Apply butter to the wound"
     ],
     correctAnswer: 1,
-    explanation: "Dog bites should be washed with soap",
+    explanation: "Dog bites should be washed with soap and water thoroughly, then covered with a clean dressing. Seek medical attention for assessment of rabies prophylaxis, tetanus immunization, and infection prevention.",
     category: "First Aid",
   },
   {
     id: 233,
-    question: "What is the correct management for a chemical",
+    question: "What is the correct management for a chemical burn?",
     options: [
           "Apply a bandage",
-          "Flush with copious",
+          "Flush with copious amounts of water for at least 20 minutes",
           "Apply butter",
           "Rub the area"
     ],
     correctAnswer: 1,
-    explanation: "Chemical burns require immediate and",
+    explanation: "Chemical burns require immediate and copious flushing with water for at least 20 minutes to dilute and remove the chemical agent. Remove contaminated clothing while flushing and do not apply neutralizing agents.",
     category: "First Aid",
   },
   {
     id: 234,
     question: "What is the correct first aid for an insect sting?",
     options: [
-          "Squeeze the sting",
-          "Remove the stinger",
-          "Apply heat",
+          "Squeeze the sting site to remove venom",
+          "Remove the stinger by scraping it away gently",
+          "Apply heat to the sting area",
           "Ignore it"
     ],
     correctAnswer: 1,
-    explanation: "Scrape the stinger away (not squeeze),",
+    explanation: "Scrape the stinger away using a flat edge like a credit card — do not squeeze, as squeezing can inject more venom. Wash the area with soap and water, apply a cold compress, and monitor for signs of anaphylaxis.",
     category: "First Aid",
   },
   {
@@ -3077,91 +3077,91 @@ export const questions: Question[] = [
     id: 236,
     question: "What is an open fracture?",
     options: [
-          "A fracture with no",
-          "A fracture where the",
+          "A fracture with no visible wound",
+          "A fracture where the bone protrudes through the skin",
           "A dislocated joint",
           "A muscle tear"
     ],
     correctAnswer: 1,
-    explanation: "An open (compound) fracture involves a",
-    category: "First Aid",
+    explanation: "An open (compound) fracture involves a break in the skin with bone protruding through the wound, significantly increasing the risk of infection and requiring emergency treatment. Control bleeding, immobilize the limb, and cover the wound with a sterile dressing.",
+    category: "Trauma",
   },
   {
     id: 237,
-    question: "What is the primary goal of maintaining high patient",
+    question: "What is the primary goal of maintaining high patient service standards?",
     options: [
           "To receive awards",
-          "To ensure quality",
-          "To complete",
-          "To compete with"
+          "To ensure quality patient care and safety",
+          "To complete paperwork efficiently",
+          "To compete with other agencies"
     ],
     correctAnswer: 1,
-    explanation: "High patient service standards ensure",
-    category: "Patient Assessment",
+    explanation: "High patient service standards ensure quality patient care, safety, and satisfaction — the core objectives of EMS practice. These standards guide clinical decision-making, professional behavior, and continuous quality improvement.",
+    category: "Legal/Ethical",
   },
   {
     id: 238,
     question: "What is patient confidentiality?",
     options: [
-          "Sharing patient",
-          "Protecting patient",
-          "Discussing patients",
-          "Telling family"
+          "Sharing patient information casually with others",
+          "Protecting patient information from unauthorized disclosure",
+          "Discussing patients in public areas",
+          "Telling family members without patient consent"
     ],
     correctAnswer: 1,
-    explanation: "Patient confidentiality means protecting",
-    category: "Patient Assessment",
+    explanation: "Patient confidentiality means protecting patient information from unauthorized disclosure, as required by HIPAA and professional ethics. Only share information with authorized personnel directly involved in the patient's care.",
+    category: "Legal/Ethical",
   },
   {
     id: 239,
     question: "What is informed consent?",
     options: [
-          "Consent obtained",
-          "Permission given",
-          "Consent from a minor",
-          "Consent without any"
+          "Consent obtained under duress or coercion",
+          "Permission given after explaining the procedure, risks, and benefits",
+          "Consent from a minor without parental presence",
+          "Consent without any explanation of the procedure"
     ],
     correctAnswer: 1,
-    explanation: "Informed consent requires that the patient",
-    category: "Patient Assessment",
+    explanation: "Informed consent requires that the patient be fully informed about the proposed procedure, its risks, benefits, and alternatives before giving voluntary permission for treatment. The patient must have the capacity to understand and make the decision.",
+    category: "Legal/Ethical",
   },
   {
     id: 240,
     question: "What is the patient's bill of rights?",
     options: [
-          "A list of rules patients",
-          "A set of guarantees",
+          "A list of rules patients must follow",
+          "A set of guarantees regarding patient treatment, privacy, and autonomy",
           "A billing statement",
-          "A list of hospital"
+          "A list of hospital services and fees"
     ],
     correctAnswer: 1,
-    explanation: "The patient's bill of rights guarantees",
-    category: "Patient Assessment",
+    explanation: "The patient's bill of rights guarantees patients certain fundamental rights including informed consent, privacy and confidentiality, refusal of treatment, access to medical records, and respectful non-discriminatory care.",
+    category: "Legal/Ethical",
   },
   {
     id: 241,
-    question: "Which best describes effective workplace",
+    question: "Which best describes effective workplace communication?",
     options: [
-          "Giving orders without",
-          "Gathering, conveying,",
-          "Communicating only",
-          "Sharing personal"
+          "Giving orders without explanation or feedback",
+          "Gathering, conveying, and receiving information clearly and accurately",
+          "Communicating only during emergencies",
+          "Sharing personal opinions about colleagues"
     ],
     correctAnswer: 1,
-    explanation: "Effective workplace communication",
+    explanation: "Effective workplace communication involves gathering, conveying, and receiving information clearly and accurately to ensure patient safety, coordinated team operations, and efficient emergency response.",
     category: "AMATS",
   },
   {
     id: 242,
     question: "What is the purpose of a shift change briefing?",
     options: [
-          "To socialize with",
-          "To transfer critical",
-          "To count inventory",
-          "To assign parking"
+          "To socialize with incoming crew members",
+          "To transfer critical information about patients, equipment, and station status",
+          "To count inventory and supplies only",
+          "To assign parking spots for the shift"
     ],
     correctAnswer: 1,
-    explanation: "Shift change briefings transfer essential",
+    explanation: "Shift change briefings transfer critical information about ongoing calls, patient status, equipment conditions, and any pending issues to ensure continuity of care and seamless operations between shifts.",
     category: "AMATS",
   },
   {
@@ -3181,65 +3181,65 @@ export const questions: Question[] = [
     id: 244,
     question: "Why is accurate documentation important in EMS?",
     options: [
-          "To fill time during",
-          "To provide a legal",
-          "Only for billing",
-          "To count the number"
+          "To fill time during slow shifts",
+          "To provide a legal and medical record of patient care",
+          "Only for billing and insurance purposes",
+          "To count the number of calls handled"
     ],
     correctAnswer: 1,
-    explanation: "Accurate documentation provides a legal",
+    explanation: "Accurate documentation provides a legal and medical record of patient care, protects providers in legal proceedings, ensures continuity of care between providers, and supports quality improvement efforts. Remember: if it wasn't documented, it wasn't done.",
     category: "AMATS",
   },
   {
     id: 245,
     question: "What is the purpose of a written incident report?",
     options: [
-          "To assign blame",
-          "To document facts",
-          "To create publicity",
-          "To count the number"
+          "To assign blame to individuals",
+          "To document facts objectively about an incident",
+          "To create publicity for the agency",
+          "To count the number of incidents"
     ],
     correctAnswer: 1,
-    explanation: "Incident reports document factual details",
+    explanation: "Incident reports document factual details objectively about unusual occurrences, accidents, or policy violations. They are used to identify trends, prevent future incidents, and support quality improvement — not to assign blame.",
     category: "AMATS",
   },
   {
     id: 246,
-    question: "What is the key benefit of effective teamwork in",
+    question: "What is the key benefit of effective teamwork in EMS?",
     options: [
-          "Individual recognition",
-          "Improved patient",
-          "Reduced need for",
-          "Elimination of"
+          "Individual recognition and awards",
+          "Improved patient outcomes and safety",
+          "Reduced need for training and education",
+          "Elimination of all medical errors"
     ],
     correctAnswer: 1,
-    explanation: "Effective teamwork ensures coordinated,",
+    explanation: "Effective teamwork ensures coordinated, efficient care that reduces errors, improves patient outcomes, and enhances provider safety and satisfaction. Clear communication, defined roles, and mutual respect are essential components.",
     category: "AMATS",
   },
   {
     id: 247,
-    question: "What is a 'crew resource management' (CRM)",
+    question: "What is 'crew resource management' (CRM) in EMS?",
     options: [
-          "Managing the",
-          "Using all available",
-          "Managing patient",
-          "Assigning tasks"
+          "Managing the crew's schedule and shifts",
+          "Using all available resources effectively for safe operations",
+          "Managing patient complaints and feedback",
+          "Assigning tasks without team consultation"
     ],
     correctAnswer: 1,
-    explanation: "CRM utilizes all available resources —",
+    explanation: "CRM utilizes all available resources — people, equipment, and information — to ensure safe and efficient operations. It emphasizes communication, situational awareness, teamwork, and decision-making to reduce errors and improve outcomes.",
     category: "AMATS",
   },
   {
     id: 248,
-    question: "What is the role of a team leader during an",
+    question: "What is the role of a team leader during an emergency call?",
     options: [
-          "To do all tasks alone",
-          "To direct and",
-          "To delegate all tasks",
-          "To drive the"
+          "To do all tasks alone without assistance",
+          "To direct and coordinate team members for effective patient care",
+          "To delegate all tasks and only observe",
+          "To drive the ambulance only"
     ],
     correctAnswer: 1,
-    explanation: "The team leader directs and coordinates",
+    explanation: "The team leader directs and coordinates team members, ensures tasks are completed in proper sequence, maintains situational awareness, and makes critical decisions for effective patient care. They also serve as the communication link with medical control.",
     category: "AMATS",
   },
   {
@@ -3247,90 +3247,90 @@ export const questions: Question[] = [
     question: "What is constructive feedback?",
     options: [
           "Criticizing a colleague",
-          "Specific, actionable",
+          "Specific, actionable suggestions for improvement",
           "Ignoring mistakes",
-          "Only positive"
+          "Only positive comments with no substance"
     ],
     correctAnswer: 1,
-    explanation: "Constructive feedback provides specific,",
+    explanation: "Constructive feedback provides specific, actionable suggestions for improvement rather than vague criticism. It focuses on behaviors and outcomes, not personal attributes, helping colleagues grow professionally while maintaining positive working relationships.",
     category: "AMATS",
   },
   {
     id: 250,
     question: "What is the purpose of a post-call debriefing?",
     options: [
-          "To gossip about the",
-          "To review the call,",
-          "To assign blame for",
-          "To plan social"
+          "To gossip about the patient and call details",
+          "To review the call, identify lessons learned, and improve performance",
+          "To assign blame for mistakes made",
+          "To plan social activities for the team"
     ],
     correctAnswer: 1,
-    explanation: "Post-call debriefing is a structured review",
+    explanation: "Post-call debriefing is a structured review of the emergency call to identify what went well, what could be improved, and to reinforce best practices for future calls. It promotes continuous learning without assigning blame.",
     category: "AMATS",
   },
   {
     id: 251,
-    question: "Which action best demonstrates career",
+    question: "Which action best demonstrates career professionalism in EMS?",
     options: [
           "Arriving late for shifts",
-          "Setting work priorities",
+          "Setting work priorities and maintaining accountability",
           "Refusing tasks",
-          "Gossiping about"
+          "Gossiping about colleagues and patients"
     ],
     correctAnswer: 1,
-    explanation: "Professionalism involves setting priorities,",
+    explanation: "Professionalism involves setting work priorities, maintaining accountability, arriving on time, conducting oneself with integrity, and treating all patients and colleagues with respect regardless of personal bias.",
     category: "Legal/Ethical",
   },
   {
     id: 252,
-    question: "What is the purpose of continuing education in",
+    question: "What is the purpose of continuing education in EMS?",
     options: [
           "To earn more money",
-          "To maintain and",
+          "To maintain and update clinical knowledge and skills",
           "To avoid working",
           "To become a doctor"
     ],
     correctAnswer: 1,
-    explanation: "Continuing education ensures EMS",
+    explanation: "Continuing education ensures EMS providers maintain and update their clinical knowledge and skills, stay current with evolving protocols and best practices, and meet certification requirements. It is essential for providing safe, evidence-based patient care.",
     category: "Legal/Ethical",
   },
   {
     id: 253,
     question: "What is ethical behavior in EMS?",
     options: [
-          "Treating patients",
-          "Adhering to moral",
-          "Accepting gifts from",
-          "Sharing patient"
+          "Treating patients differently based on personal bias",
+          "Adhering to moral principles and professional standards",
+          "Accepting gifts from patients in exchange for favors",
+          "Sharing patient information casually with others"
     ],
     correctAnswer: 1,
-    explanation: "Ethical behavior in EMS requires honesty,",
+    explanation: "Ethical behavior in EMS requires honesty, integrity, adhering to moral principles and professional standards, treating all patients equally regardless of background, maintaining confidentiality, and avoiding conflicts of interest.",
     category: "Legal/Ethical",
   },
   {
     id: 254,
     question: "What is the purpose of a code of ethics in EMS?",
     options: [
-          "To create rules for",
-          "To provide a",
-          "To increase",
-          "To reduce the"
+          "To create rules for punishing employees",
+          "To provide a framework for professional conduct and decision-making",
+          "To increase revenue and profits",
+          "To reduce the number of staff required"
     ],
     correctAnswer: 1,
-    explanation: "A code of ethics establishes professional",
+    explanation: "A code of ethics establishes professional standards and provides a framework for ethical conduct and decision-making, guiding providers in maintaining integrity, accountability, and public trust in the EMS profession.",
     category: "Legal/Ethical",
   },
   {
     id: 255,
     question: "What is stress management important for in EMS?",
     options: [
-          "Only for personal",
-          "Preventing burnout,",
-          "To avoid work",
-          "To get more vacation"
+          "Only for personal enjoyment and relaxation",
+          "Preventing burnout, maintaining mental health, and ensuring quality patient care",
+          "To avoid work responsibilities",
+          "To get more vacation time approved"
     ],
     correctAnswer: 1,
-    explanation: "Stress management prevents burnout,",
+    explanation: "Stress management prevents burnout, maintains mental health, and ensures quality patient care by helping providers cope with the emotional and psychological demands of EMS work. Strategies include peer support, critical incident stress debriefing, exercise, and professional counseling.",
     category: "Legal/Ethical",
   },
   {
@@ -3348,54 +3348,54 @@ export const questions: Question[] = [
   },
   {
     id: 257,
-    question: "What is the purpose of a risk assessment in the",
+    question: "What is the purpose of a risk assessment in the workplace?",
     options: [
-          "To create more",
-          "To identify hazards,",
-          "To count the number",
+          "To create more paperwork and bureaucracy",
+          "To identify hazards, assess risks, and implement control measures",
+          "To count the number of employees present",
           "To determine salary"
     ],
     correctAnswer: 1,
-    explanation: "Risk assessment identifies workplace",
+    explanation: "Risk assessment identifies workplace hazards, evaluates the level of risk they pose, and implements appropriate control measures to protect the health and safety of all workers. It is a systematic process required by occupational safety regulations.",
     category: "OSH",
   },
   {
     id: 258,
-    question: "What is the hierarchy of controls for managing",
+    question: "What is the hierarchy of controls for managing workplace hazards?",
     options: [
-          "PPE first, then",
-          "Elimination,",
-          "Administrative",
+          "PPE first, then engineering controls",
+          "Elimination, substitution, engineering controls, administrative controls, and PPE",
+          "Administrative controls first, then elimination",
           "PPE only"
     ],
     correctAnswer: 1,
-    explanation: "The hierarchy prioritizes elimination (most",
+    explanation: "The hierarchy of controls prioritizes elimination (most effective), followed by substitution, engineering controls, administrative controls, and PPE (least effective). This systematic approach reduces workplace hazards from the most to least reliable methods.",
     category: "OSH",
   },
   {
     id: 259,
-    question: "What is the purpose of Material Safety Data Sheets",
+    question: "What is the purpose of Material Safety Data Sheets \(MSDS/SDS\)?",
     options: [
           "To list product prices",
-          "To provide",
+          "To provide safety information about hazardous chemicals",
           "To advertise products",
-          "To record employee"
+          "To record employee attendance and schedules"
     ],
     correctAnswer: 1,
-    explanation: "MSDS/SDS provides critical information",
+    explanation: "MSDS/SDS provides critical safety information about hazardous chemicals including physical properties, health effects, first-aid measures, proper storage, handling procedures, and personal protective equipment requirements, enabling workers to handle chemicals safely.",
     category: "OSH",
   },
   {
     id: 260,
-    question: "What is the correct action if an EMS provider",
+    question: "What is the correct action if an EMS provider identifies a new workplace hazard?",
     options: [
           "Ignore it",
-          "Report it immediately",
-          "Wait for the next",
-          "Only report if"
+          "Report it immediately to the supervisor and document the hazard",
+          "Wait for the next scheduled inspection to mention it",
+          "Only report if someone gets injured first"
     ],
     correctAnswer: 1,
-    explanation: "Newly identified hazards must be reported",
+    explanation: "Newly identified hazards must be reported immediately to the supervisor and documented to ensure prompt corrective action. All employees have a responsibility to report hazards to protect the safety of themselves and their colleagues.",
     category: "OSH",
   }
 ]
