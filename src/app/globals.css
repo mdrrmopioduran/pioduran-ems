@@ -716,6 +716,22 @@
   display: none;
 }
 
+/* Category horizontal scroll - visible thin scrollbar */
+.category-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.category-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.category-scroll::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: 2px;
+  opacity: 0.5;
+}
+.category-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground);
+}
+
 /* Smooth scroll on mobile for anchor links */
 @media (max-width: 768px) {
   html {

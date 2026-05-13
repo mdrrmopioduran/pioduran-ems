@@ -82,6 +82,11 @@ export function QuizEngine() {
   const [timeLeft, setTimeLeft] = useState(0)
   const [quizComplete, setQuizComplete] = useState(false)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const categoryScrollRef = useRef<HTMLDivElement>(null)
+
+  const handleCategoryScroll = useCallback(() => {
+    // Scroll handler for category indicators (can be used for scroll arrows)
+  }, [])
 
   const categories = useMemo(() => [...new Set(questions.map((q) => q.category))], [])
 
@@ -183,40 +188,63 @@ export function QuizEngine() {
             <p className="text-xs text-muted-foreground mt-1">{questions.length} competency-based questions across {categories.length} categories</p>
           </CardHeader>
           <CardContent className="space-y-6">
-            {/* Category selector with visual icons */}
+            {/* Category selector with visual icons - horizontal scroll on mobile */}
             <div>
               <h3 className="font-semibold text-sm mb-2">Select Category</h3>
-              <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 flex-nowrap scrollbar-none -mx-1 px-1">
-                <button
-                  className={cn(
-                    'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap min-h-[36px]',
-                    selectedCategory === 'all'
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-muted text-muted-foreground hover:bg-muted/80'
-                  )}
-                  onClick={() => setSelectedCategory('all')}
+              <div className="relative">
+                {/* Fade edges for scroll indication on mobile */}
+                <div className="absolute left-0 top-0 bottom-2 w-6 bg-gradient-to-r from-card to-transparent z-10 pointer-events-none sm:hidden" />
+                <div className="absolute right-0 top-0 bottom-2 w-6 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none sm:hidden" />
+                <div
+                  ref={categoryScrollRef}
+                  onScroll={handleCategoryScroll}
+                  className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 flex-nowrap -mx-1 px-1 category-scroll"
+                  style={{
+                    scrollbarWidth: 'thin',
+                    scrollbarColor: 'var(--color-border) transparent',
+                    WebkitOverflowScrolling: 'touch',
+                  }}
                 >
-                  <Sparkles className="w-3 h-3" />
-                  All ({questions.length})
-                </button>
-                {categories.map((cat) => {
-                  const catInfo = categoryIcons[cat]
-                  return (
-                    <button
-                      key={cat}
-                      className={cn(
-                        'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap min-h-[36px]',
-                        selectedCategory === cat
-                          ? 'bg-primary text-primary-foreground'
-                          : 'bg-muted text-muted-foreground hover:bg-muted/80'
-                      )}
-                      onClick={() => setSelectedCategory(cat)}
-                    >
-                      {catInfo ? <span className={selectedCategory === cat ? '' : catInfo.color}>{catInfo.icon}</span> : null}
-                      {cat}
-                    </button>
-                  )
-                })}
+                  <button
+                    className={cn(
+                      'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap min-h-[36px]',
+                      selectedCategory === 'all'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                    )}
+                    onClick={() => setSelectedCategory('all')}
+                  >
+                    <Sparkles className="w-3 h-3" />
+                    All ({questions.length})
+                  </button>
+                  {categories.map((cat) => {
+                    const catInfo = categoryIcons[cat]
+                    const catCount = questions.filter(q => q.category === cat).length
+                    return (
+                      <button
+                        key={cat}
+                        className={cn(
+                          'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap min-h-[36px]',
+                          selectedCategory === cat
+                            ? 'bg-primary text-primary-foreground'
+                            : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                        )}
+                        onClick={() => {
+                          setSelectedCategory(cat)
+                          // On mobile, scroll the selected category into view
+                          if (categoryScrollRef.current) {
+                            const btn = categoryScrollRef.current.querySelector(`[data-cat="${cat}"]`)
+                            btn?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+                          }
+                        }}
+                        data-cat={cat}
+                      >
+                        {catInfo ? <span className={selectedCategory === cat ? '' : catInfo.color}>{catInfo.icon}</span> : null}
+                        {cat} <span className="text-[10px] opacity-70">({catCount})</span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
             </div>
 

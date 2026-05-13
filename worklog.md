@@ -858,3 +858,34 @@ Stage Summary:
 - Settings are stored in localStorage via Zustand, API keys never leave the browser except to the configured provider
 - Admin Dashboard has a new "App Settings" tab with AI config, app preferences, and data management
 - All changes backward-compatible with existing Z.ai default provider
+
+---
+Task ID: 1
+Agent: main
+Task: Fix Self-Assessment Quiz categories visibility on mobile + Add close (x) button on AI Brain floating icon
+
+Work Log:
+- Enhanced quiz category selector in assessment-section.tsx:
+  - Replaced `scrollbar-none` with `category-scroll` custom thin scrollbar CSS class for visible horizontal scroll indicator
+  - Added gradient fade edges on mobile (left/right) to indicate scrollable content
+  - Added `WebkitOverflowScrolling: 'touch'` for smooth mobile scrolling
+  - Added `scrollbarWidth: 'thin'` and `scrollbarColor` for Firefox
+  - Added question count per category (e.g., "BLS/CPR (25)")
+  - Added scroll-into-view on category selection for mobile
+  - Added categoryScrollRef and handleCategoryScroll to QuizEngine component
+  - Added data-cat attribute for scroll targeting
+- Added `.category-scroll` CSS to globals.css with 4px height thin scrollbar
+- Added close (x) button on AI Brain floating icon in ai-assistant.tsx:
+  - Wrapped the floating motion.button in a relative div container
+  - Added small X button at top-right corner of the floating icon
+  - Clicking X hides the floating button (sets isHidden=true)
+  - When hidden, user can restore via the existing "Show AI Assistant" button
+  - Close button has hover effect (red tint) to indicate dismissal
+  - Close button uses e.stopPropagation() to prevent triggering the main button
+
+Stage Summary:
+- Quiz categories now fully visible on mobile with horizontal scroll and visual indicators (fade edges + thin scrollbar)
+- Each category shows question count for better UX
+- AI Brain floating icon has a close (x) button to dismiss/hide it
+- Hidden AI button can be restored by clicking the "Show AI Assistant" pill
+- Lint passes, dev server compiles successfully

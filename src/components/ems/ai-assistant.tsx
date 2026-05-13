@@ -1081,25 +1081,35 @@ export function FloatingChatButton() {
         )}
       </AnimatePresence>
 
-      <motion.button
-        ref={buttonRef}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        className="fixed bottom-20 md:bottom-6 right-4 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-ems-teal to-ems-teal/80 text-white shadow-lg shadow-ems-teal/30 flex items-center justify-center hover:scale-110 transition-transform touch-none select-none cursor-grab active:cursor-grabbing"
-        style={{
-          transform: `translate(${-position.x}px, ${-position.y}px)`,
-        }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        aria-label="AI Study Assistant (draggable)"
-      >
-        {isOpen ? (
-          <X className="w-5 h-5" />
-        ) : (
-          <Brain className="w-5 h-5" />
-        )}
-      </motion.button>
+      <div className="fixed bottom-20 md:bottom-6 right-4 z-40" style={{ transform: `translate(${-position.x}px, ${-position.y}px)` }}>
+        {/* Close button to hide the floating icon */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation()
+            setIsHidden(true)
+          }}
+          className="absolute -top-1.5 -right-1.5 z-50 w-5 h-5 rounded-full bg-white dark:bg-card border border-border shadow-sm flex items-center justify-center hover:bg-red-50 dark:hover:bg-red-950/50 hover:border-red-300 transition-all"
+          aria-label="Close AI button"
+        >
+          <X className="w-3 h-3 text-muted-foreground hover:text-red-500" />
+        </button>
+        <motion.button
+          ref={buttonRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          className="w-12 h-12 rounded-full bg-gradient-to-br from-ems-teal to-ems-teal/80 text-white shadow-lg shadow-ems-teal/30 flex items-center justify-center hover:scale-110 transition-transform touch-none select-none cursor-grab active:cursor-grabbing"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          aria-label="AI Study Assistant (draggable)"
+        >
+          {isOpen ? (
+            <X className="w-5 h-5" />
+          ) : (
+            <Brain className="w-5 h-5" />
+          )}
+        </motion.button>
+      </div>
     </>
   )
 }
